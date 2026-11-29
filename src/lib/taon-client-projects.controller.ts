@@ -1,3 +1,12 @@
+//#region imports
+import {
+  TaonAuthContextRepository,
+  TaonSessionCoreGroups,
+  TaonSessionRepository,
+  TaonSessionUserEntity,
+  TaonGroupEntity,
+  TaonSessionUserGroupEntity,
+} from '@taon-dev/session/src';
 import {
   Body,
   DELETE,
@@ -12,16 +21,15 @@ import {
   TaonController,
   getStatusCode,
 } from 'taon/src';
-import {
-  TaonAuthContextRepository,
-  TaonSessionRepository,
-} from '@taon-dev/session/src';
 
-import { TaonClientProjectStatus } from './taon-client-project-status';
-import { TaonClientProjectsEntity } from './taon-client-projects.entity';
-import { TaonClientProjectCommentEntity } from './taon-client-project-comment.entity';
-import { TaonClientProjectStatusHistoryEntity } from './taon-client-project-status-history.entity';
 import { TaonClientProjectActivityEntity } from './taon-client-project-activity.entity';
+import { TaonClientProjectAdministratorEntity } from './taon-client-project-administrator.entity';
+import { TaonClientProjectAttachmentEntity } from './taon-client-project-attachment.entity';
+import { TaonClientProjectCommentEntity } from './taon-client-project-comment.entity';
+import { TaonClientProjectStatus } from './taon-client-project-status';
+import { TaonClientProjectStatusHistoryEntity } from './taon-client-project-status-history.entity';
+import { TaonClientProjectsEntity } from './taon-client-projects.entity';
+//#endregion
 
 interface ProjectInput {
   name?: string;
@@ -29,6 +37,11 @@ interface ProjectInput {
   description?: string;
   budgetAmount?: number | null;
   budgetCurrency?: string;
+}
+
+interface AssignmentInput {
+  projectId: number;
+  administratorIds: number[];
 }
 
 interface CommentInput {
@@ -52,16 +65,60 @@ interface CommentInput {
     'editComment',
     'deleteComment',
     'markRead',
+    'assignments',
+    'administrators',
+    'assignAdministrators',
+    'activities',
+    'statusHistory',
+    'unreadCount',
+    'markUnread',
+    'activityFeed',
+    'markAllRead',
   ],
 })
 export class TaonClientProjectsController extends TaonBaseCrudController<TaonClientProjectsEntity> {
   entityClassResolveFn = () => TaonClientProjectsEntity;
 
   private readonly session = this.inject(TaonSessionRepository);
+
   private readonly auth = this.inject(TaonAuthContextRepository);
 
   private repository<T>(entity: new () => T) {
     return this.ctx.connection.manager.getRepository(entity as any);
+  }
+
+  private async actorInfo(userId: number) {
+    const user = await this.repository(TaonSessionUserEntity).findOne({
+      where: { id: userId as any },
+    });
+    if (!user) return { name: null, username: null };
+    return {
+      name:
+        [user.firstName, user.lastName].filter(Boolean).join(' ') ||
+        user.username ||
+        null,
+      username: user.username || null,
+    };
+  }
+
+  private async projectWithCounts(
+    project: TaonClientProjectsEntity,
+    canAssignAdministrators = false,
+  ) {
+    const [comments, attachments] = await Promise.all([
+      this.repository(TaonClientProjectCommentEntity).find({
+        where: { projectId: project.id, deletedAt: null },
+      }),
+      this.repository(TaonClientProjectAttachmentEntity).find({
+        where: { projectId: project.id, deletedAt: null },
+      }),
+    ]);
+    return {
+      ...project,
+      commentCount: comments.length,
+      attachmentCount: attachments.length,
+      canAssignAdministrators,
+    };
   }
 
   private async user(
@@ -69,10 +126,12 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
   ) {
     await this.session.throwIfNotAuthenticated({ req });
     const context = await this.auth.getContext(req.userId, req.sessionId);
+    const isSuperUser = !!context?.isSuperUser;
     return {
       id: Number(req.userId),
+      isSuperUser,
       isAdmin:
-        !!context?.isSuperUser ||
+        isSuperUser ||
         !!context?.hasAccess?.toManageCms ||
         !!context?.hasAccess?.toManageUsers,
     };
@@ -82,6 +141,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     projectId: number,
     userId: number,
     isAdmin: boolean,
+    isSuperUser = false,
   ) {
     const project = await this.repository(TaonClientProjectsEntity).findOne({
       where: { id: projectId },
@@ -98,6 +158,22 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
         message: 'Project access denied.',
       });
     }
+    if (isAdmin && !isSuperUser && project.clientId !== userId) {
+      const assignments = await this.repository(
+        TaonClientProjectAdministratorEntity,
+      ).find({
+        where: { projectId },
+      });
+      if (
+        assignments.length > 0 &&
+        !assignments.some(a => a.administratorId === userId)
+      ) {
+        Taon.error({
+          status: getStatusCode(HttpStatusEnum.FORBIDDEN),
+          message: 'Project access denied.',
+        });
+      }
+    }
     return project;
   }
 
@@ -110,7 +186,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
       const current = await this.user(req);
       const isArchived = String(archived) === 'true';
       const repo = this.repository(TaonClientProjectsEntity);
-      return repo.find({
+      const projects = await repo.find({
         where: current.isAdmin
           ? isArchived
             ? { archivedAt: {} as any }
@@ -119,7 +195,46 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
             ? ({ clientId: current.id, archivedAt: {} as any } as any)
             : ({ clientId: current.id, archivedAt: null } as any),
         order: { updatedAt: 'DESC' },
-      }) as any;
+      });
+      if (!current.isAdmin || current.isSuperUser)
+        return Promise.all(
+          projects.map(project =>
+            this.projectWithCounts(
+              project as TaonClientProjectsEntity,
+              current.isSuperUser,
+            ),
+          ),
+        ) as any;
+
+      const assignmentRepo = this.repository(
+        TaonClientProjectAdministratorEntity,
+      );
+      const result: any[] = [];
+      for (const project of projects) {
+        const assignments = await assignmentRepo.find({
+          where: { projectId: project.id },
+        });
+        if (
+          assignments.length === 0 ||
+          assignments.some(a => a.administratorId === current.id)
+        ) {
+          result.push(
+            await this.projectWithCounts(
+              project as TaonClientProjectsEntity,
+              current.isSuperUser,
+            ),
+          );
+          continue;
+        }
+        result.push({
+          id: project.id,
+          name: project.name,
+          restricted: true,
+          assignmentCount: assignments.length,
+          canAssignAdministrators: false,
+        });
+      }
+      return result as any;
     };
     //#endregion
   }
@@ -133,6 +248,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
         Number(id),
         current.id,
         current.isAdmin,
+        current.isSuperUser,
       ) as any;
     };
     //#endregion
@@ -171,7 +287,12 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
           acceptedAt: null,
         }),
       );
-      await this.createActivity(project.id, current.id, 'created');
+      await this.createActivity(
+        project.id,
+        current.id,
+        'created',
+        `created:${project.id}`,
+      );
       return project as any;
     };
     //#endregion
@@ -189,6 +310,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
         Number(id),
         current.id,
         current.isAdmin,
+        current.isSuperUser,
       );
       if (!current.isAdmin && project.acceptedAt) {
         Taon.error({
@@ -236,17 +358,29 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     //#region @websqlFunc
     return async req => {
       const current = await this.user(req);
+      if (!current.isAdmin)
+        Taon.error({
+          status: getStatusCode(HttpStatusEnum.FORBIDDEN),
+          message: 'Only administrators can archive projects.',
+        });
       const project = await this.requireProject(
         Number(id),
         current.id,
         current.isAdmin,
+        current.isSuperUser,
       );
+      if (project.archivedAt) return project as any;
       project.archivedAt = new Date();
       project.archivedBy = current.id;
       const saved = await this.repository(TaonClientProjectsEntity).save(
         project,
       );
-      await this.createActivity(project.id, project.clientId, 'archived');
+      await this.createActivity(
+        project.id,
+        current.id,
+        'archived',
+        `archived:${project.archivedAt.getTime()}`,
+      );
       return saved as any;
     };
     //#endregion
@@ -262,13 +396,25 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
           message: 'Only administrators can restore projects.',
         });
-      const project = await this.requireProject(Number(id), current.id, true);
+      const project = await this.requireProject(
+        Number(id),
+        current.id,
+        true,
+        current.isSuperUser,
+      );
+      if (!project.archivedAt) return project as any;
+      const archivedAt = project.archivedAt.getTime();
       project.archivedAt = null;
       project.archivedBy = null;
       const saved = await this.repository(TaonClientProjectsEntity).save(
         project,
       );
-      await this.createActivity(project.id, project.clientId, 'restored');
+      await this.createActivity(
+        project.id,
+        current.id,
+        'restored',
+        `restored:${archivedAt}`,
+      );
       return saved as any;
     };
     //#endregion
@@ -281,11 +427,26 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     //#region @websqlFunc
     return async req => {
       const current = await this.user(req);
-      await this.requireProject(Number(projectId), current.id, current.isAdmin);
-      return this.repository(TaonClientProjectCommentEntity).find({
+      await this.requireProject(
+        Number(projectId),
+        current.id,
+        current.isAdmin,
+        current.isSuperUser,
+      );
+      const comments = await this.repository(TaonClientProjectCommentEntity).find({
         where: { projectId: Number(projectId), deletedAt: null },
         order: { createdAt: 'ASC' },
-      }) as any;
+      });
+      const result: any[] = [];
+      for (const comment of comments) {
+        const actor = await this.actorInfo(comment.authorId);
+        result.push({
+          ...comment,
+          authorName: actor.name,
+          authorUsername: actor.username,
+        });
+      }
+      return result as any;
     };
     //#endregion
   }
@@ -349,8 +510,9 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
         );
         await this.createActivity(
           project.id,
-          project.clientId,
+          current.id,
           'status-change',
+          `status:${comment.id}`,
         );
         return comment;
       }
@@ -369,8 +531,9 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
       );
       await this.createActivity(
         project.id,
-        current.isAdmin ? project.clientId : project.clientId,
+        current.id,
         'comment',
+        `comment:${comment.id}`,
       );
       return comment as any;
     };
@@ -437,15 +600,322 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     //#endregion
   }
 
+  @GET()
+  administrators(): Taon.Response<any[]> {
+    //#region @websqlFunc
+    return async req => {
+      const current = await this.user(req);
+      if (!current.isSuperUser)
+        Taon.error({
+          status: getStatusCode(HttpStatusEnum.FORBIDDEN),
+          message: 'Only superusers can list administrators.',
+        });
+      const users = await this.repository(TaonSessionUserEntity).find({
+        relations: { identities: true },
+      });
+      const result: any[] = [];
+      for (const user of users) {
+        const context = await this.auth.getContext(user.id, req.sessionId);
+        if (
+          !context?.isSuperUser &&
+          !context?.hasAccess?.toManageCms &&
+          !context?.hasAccess?.toManageUsers
+        )
+          continue;
+        const identity = (user.identities || []).find(
+          (item: any) => item.email,
+        );
+        result.push({
+          id: user.id,
+          firstName: (user as any).firstName || null,
+          lastName: (user as any).lastName || null,
+          email: identity?.email || null,
+        });
+      }
+      return result as any;
+    };
+    //#endregion
+  }
+
+  @GET()
+  assignments(
+    @Query('projectId') projectId: number,
+  ): Taon.Response<TaonClientProjectAdministratorEntity[]> {
+    //#region @websqlFunc
+    return async req => {
+      const current = await this.user(req);
+      await this.requireProject(
+        Number(projectId),
+        current.id,
+        current.isAdmin,
+        current.isSuperUser,
+      );
+      if (!current.isSuperUser)
+        Taon.error({
+          status: getStatusCode(HttpStatusEnum.FORBIDDEN),
+          message: 'Only superusers can view project assignments.',
+        });
+      return this.repository(TaonClientProjectAdministratorEntity).find({
+        where: { projectId: Number(projectId) },
+        order: { createdAt: 'ASC' },
+      }) as any;
+    };
+    //#endregion
+  }
+
+  @POST()
+  assignAdministrators(
+    @Body() input: AssignmentInput,
+  ): Taon.Response<TaonClientProjectAdministratorEntity[]> {
+    //#region @websqlFunc
+    return async req => {
+      const current = await this.user(req);
+      if (!current.isSuperUser)
+        Taon.error({
+          status: getStatusCode(HttpStatusEnum.FORBIDDEN),
+          message: 'Only superusers can assign project administrators.',
+        });
+      await this.requireProject(
+        Number(input.projectId),
+        current.id,
+        true,
+        true,
+      );
+      const repo = this.repository(TaonClientProjectAdministratorEntity);
+      const projectId = Number(input.projectId);
+      const existing = await repo.find({ where: { projectId } });
+      const ids = Array.from(
+        new Set((input.administratorIds || []).map(Number).filter(Boolean)),
+      ).sort((a, b) => a - b);
+      const previousIds = existing
+        .map(assignment => assignment.administratorId)
+        .sort((a, b) => a - b);
+      if (
+        ids.length === previousIds.length &&
+        ids.every((id, index) => id === previousIds[index])
+      )
+        return existing as any;
+      await repo.delete({ projectId } as any);
+      const assignments = await Promise.all(
+        ids.map(administratorId =>
+          repo.save(
+            repo.create({
+              projectId: Number(input.projectId),
+              administratorId,
+              assignedBy: current.id,
+            }),
+          ),
+        ),
+      );
+      await this.createActivity(
+        projectId,
+        current.id,
+        'assignment',
+        `assignment:${Date.now()}:${ids.join(',')}`,
+      );
+      return assignments as any;
+    };
+    //#endregion
+  }
+
+  @GET()
+  activities(
+    @Query('projectId') projectId: number,
+  ): Taon.Response<TaonClientProjectActivityEntity[]> {
+    //#region @websqlFunc
+    return async req => {
+      const current = await this.user(req);
+      await this.requireProject(
+        Number(projectId),
+        current.id,
+        current.isAdmin,
+        current.isSuperUser,
+      );
+      return this.repository(TaonClientProjectActivityEntity).find({
+        where: { projectId: Number(projectId), userId: current.id },
+        order: { createdAt: 'DESC' },
+      }) as any;
+    };
+    //#endregion
+  }
+
+  @GET()
+  statusHistory(
+    @Query('projectId') projectId: number,
+  ): Taon.Response<TaonClientProjectStatusHistoryEntity[]> {
+    //#region @websqlFunc
+    return async req => {
+      const current = await this.user(req);
+      await this.requireProject(
+        Number(projectId),
+        current.id,
+        current.isAdmin,
+        current.isSuperUser,
+      );
+      return this.repository(TaonClientProjectStatusHistoryEntity).find({
+        where: { projectId: Number(projectId) },
+        order: { createdAt: 'ASC' },
+      }) as any;
+    };
+    //#endregion
+  }
+
+  @GET()
+  activityFeed(
+    @Query('page') page?: number,
+    @Query('pageSize') pageSize?: number,
+  ): Taon.Response<TaonClientProjectActivityEntity[]> {
+    //#region @websqlFunc
+    return async req => {
+      const current = await this.user(req);
+      const size = Math.min(Math.max(Number(pageSize) || 20, 1), 100);
+      const offset = (Math.max(Number(page) || 1, 1) - 1) * size;
+      const activities = await this.repository(
+        TaonClientProjectActivityEntity,
+      ).find({
+        where: { userId: current.id },
+        order: { createdAt: 'DESC' },
+        skip: offset,
+        take: size,
+      });
+      const authorized: TaonClientProjectActivityEntity[] = [];
+      for (const activity of activities) {
+        const project = await this.repository(TaonClientProjectsEntity).findOne(
+          { where: { id: activity.projectId } },
+        );
+        if (!project) continue;
+        if (!current.isAdmin && project.clientId !== current.id) continue;
+        if (
+          current.isAdmin &&
+          !current.isSuperUser &&
+          project.clientId !== current.id
+        ) {
+          const assignments = await this.repository(
+            TaonClientProjectAdministratorEntity,
+          ).find({ where: { projectId: project.id } });
+          if (
+            assignments.length > 0 &&
+            !assignments.some(a => a.administratorId === current.id)
+          )
+            continue;
+        }
+        const actor = await this.actorInfo(activity.actorId || activity.userId);
+        authorized.push({
+          ...activity,
+          actorName: actor.name,
+          actorUsername: actor.username,
+          projectName: project.name,
+        } as any);
+      }
+      return authorized as any;
+    };
+    //#endregion
+  }
+
+  @POST()
+  markAllRead(): Taon.Response<boolean> {
+    //#region @websqlFunc
+    return async req => {
+      const current = await this.user(req);
+      await this.repository(TaonClientProjectActivityEntity).update(
+        { userId: current.id },
+        { isRead: true, manualUnread: false },
+      );
+      return true;
+    };
+    //#endregion
+  }
+
+  @GET()
+  unreadCount(): Taon.Response<number> {
+    //#region @websqlFunc
+    return async req => {
+      const current = await this.user(req);
+      const activityRepo = this.repository(TaonClientProjectActivityEntity);
+      const activities = await activityRepo.find({
+        where: { userId: current.id },
+      });
+      let count = 0;
+      for (const activity of activities) {
+        if (activity.manualUnread) {
+          count++;
+          continue;
+        }
+        if (!activity.isRead) {
+          const project = await this.repository(
+            TaonClientProjectsEntity,
+          ).findOne({ where: { id: activity.projectId } });
+          if (!project) continue;
+          if (
+            !current.isAdmin ||
+            current.isSuperUser ||
+            project.clientId === current.id
+          ) {
+            count++;
+          } else {
+            const assignments = await this.repository(
+              TaonClientProjectAdministratorEntity,
+            ).find({ where: { projectId: project.id } });
+            if (
+              assignments.length === 0 ||
+              assignments.some(a => a.administratorId === current.id)
+            )
+              count++;
+          }
+        }
+      }
+      return count as any;
+    };
+    //#endregion
+  }
+
+  @POST()
+  markUnread(@Query('projectId') projectId: number): Taon.Response<boolean> {
+    //#region @websqlFunc
+    return async req => {
+      const current = await this.user(req);
+      await this.requireProject(
+        Number(projectId),
+        current.id,
+        current.isAdmin,
+        current.isSuperUser,
+      );
+      const repo = this.repository(TaonClientProjectActivityEntity);
+      let activity = await repo.findOne({
+        where: { projectId: Number(projectId), userId: current.id },
+      });
+      if (!activity) {
+        activity = repo.create({
+          projectId: Number(projectId),
+          userId: current.id,
+          activityType: 'comment',
+          isRead: false,
+          manualUnread: true,
+        });
+      } else {
+        activity.manualUnread = true;
+        activity.isRead = false;
+      }
+      await repo.save(activity);
+      return true;
+    };
+    //#endregion
+  }
+
   @POST()
   markRead(@Query('projectId') projectId: number): Taon.Response<boolean> {
     //#region @websqlFunc
     return async req => {
       const current = await this.user(req);
-      await this.requireProject(Number(projectId), current.id, current.isAdmin);
+      await this.requireProject(
+        Number(projectId),
+        current.id,
+        current.isAdmin,
+        current.isSuperUser,
+      );
       await this.repository(TaonClientProjectActivityEntity).update(
-        { projectId: Number(projectId), userId: current.id, isRead: false },
-        { isRead: true },
+        { projectId: Number(projectId), userId: current.id },
+        { isRead: true, manualUnread: false },
       );
       return true;
     };
@@ -454,16 +924,56 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
 
   private async createActivity(
     projectId: number,
-    userId: number,
+    actorId: number,
     activityType: TaonClientProjectActivityEntity['activityType'],
+    eventKey: string,
   ) {
-    await this.repository(TaonClientProjectActivityEntity).save(
-      this.repository(TaonClientProjectActivityEntity).create({
-        projectId,
-        userId,
-        activityType,
-        isRead: false,
-      }),
-    );
+    const project = await this.repository(TaonClientProjectsEntity).findOne({
+      where: { id: projectId },
+    });
+    if (!project) return;
+    const recipients = new Set<number>();
+    recipients.add(project.clientId);
+    const assignments = await this.repository(
+      TaonClientProjectAdministratorEntity,
+    ).find({ where: { projectId } });
+    if (assignments.length) {
+      for (const assignment of assignments)
+        recipients.add(assignment.administratorId);
+    } else {
+      const adminGroup = await this.repository(TaonGroupEntity).findOne({
+        where: { code: TaonSessionCoreGroups.Administrator } as any,
+      });
+      if (adminGroup) {
+        const memberships = await this.repository(
+          TaonSessionUserGroupEntity,
+        ).find({ where: { groupId: adminGroup.id } });
+        for (const membership of memberships)
+          recipients.add(membership.userId);
+      }
+    }
+    recipients.delete(actorId);
+    const activityRepo = this.repository(TaonClientProjectActivityEntity);
+    for (const recipientId of recipients) {
+      const existing = await activityRepo.findOne({
+        where: {
+          projectId,
+          userId: recipientId,
+          eventKey,
+        } as any,
+      });
+      if (existing) continue;
+      await activityRepo.save(
+        activityRepo.create({
+          projectId,
+          userId: recipientId,
+          actorId,
+          activityType,
+          eventKey,
+          isRead: false,
+          manualUnread: false,
+        }),
+      );
+    }
   }
 }

@@ -1,0 +1,338 @@
+:host {
+  display: block;
+
+  --project-border: color-mix(in srgb, currentColor 12%, transparent);
+
+  --project-surface: color-mix(in srgb, currentColor 3%, transparent);
+
+  --project-surface-hover: color-mix(in srgb, currentColor 6%, transparent);
+
+  --project-primary: var(--mat-sys-primary, #6366f1);
+}
+
+.project-card {
+  overflow: hidden;
+  border: 1px solid var(--project-border);
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.project-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 28px;
+  border-bottom: 1px solid var(--project-border);
+}
+
+.project-label {
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.project-title {
+  margin: 0 0 14px;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.project-content {
+  padding: 24px !important;
+}
+
+.project-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  align-items: start;
+  gap: 24px;
+}
+
+.project-section {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--project-border);
+  border-radius: 12px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  font-size: 17px;
+  font-weight: 600;
+
+  mat-icon {
+    color: var(--project-primary);
+  }
+}
+
+.project-description {
+  min-height: 100px;
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--project-surface);
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.status-badge {
+  --status-color: #64748b;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--status-color) 30%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--status-color) 12%, transparent);
+  color: var(--status-color);
+  font-size: 12px;
+  font-weight: 700;
+
+  &[data-status='NEW' i] {
+    --status-color: #3b82f6;
+  }
+
+  &[data-status='UNDER_REVIEW' i],
+  &[data-status='Under Review' i] {
+    --status-color: #d97706;
+  }
+
+  &[data-status='ACCEPTED' i] {
+    --status-color: #16a34a;
+  }
+
+  &[data-status='IN_PROGRESS' i],
+  &[data-status='In Progress' i] {
+    --status-color: #8b5cf6;
+  }
+
+  &[data-status='COMPLETED' i] {
+    --status-color: #059669;
+  }
+
+  &[data-status='REJECTED' i],
+  &[data-status='CANCELLED' i] {
+    --status-color: #ef4444;
+  }
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 20px;
+  background: var(--project-surface-hover);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.comment-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--project-border);
+  border-radius: 10px;
+  background: var(--project-surface);
+}
+
+.comment-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--project-primary) 12%, transparent);
+  color: var(--project-primary);
+}
+
+.comment-author {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.comment-body {
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comment-editor {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--project-border);
+}
+
+.project-panel {
+  border: 1px solid var(--project-border);
+  border-radius: 12px !important;
+  box-shadow: none !important;
+
+  mat-expansion-panel-header {
+    min-height: 56px;
+  }
+
+  mat-panel-title {
+    font-weight: 600;
+  }
+}
+
+.attachment-card {
+  padding: 12px;
+  border: 1px solid var(--project-border);
+  border-radius: 8px;
+  background: var(--project-surface);
+}
+
+.attachment-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 44px;
+  border-radius: 6px;
+  background: var(--project-surface-hover);
+  color: var(--project-primary);
+}
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 120px;
+  padding: 16px;
+  border: 2px dashed var(--project-border);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background 150ms,
+    border-color 150ms;
+
+  mat-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 32px;
+    color: var(--project-primary);
+  }
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--project-primary);
+    background: var(--project-surface-hover);
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 12px;
+  font-size: 13px;
+  opacity: 0.55;
+  text-align: center;
+
+  mat-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 32px;
+  }
+}
+
+.status-timeline {
+  padding: 4px 0;
+}
+
+.timeline-item {
+  position: relative;
+  margin-left: 6px;
+  padding: 0 0 24px 22px;
+  border-left: 2px solid var(--project-border);
+
+  &:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+  }
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 3px;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--project-primary);
+}
+
+.timeline-arrow {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  opacity: 0.5;
+}
+
+.danger-button,
+.archive-button {
+  color: var(--mat-sys-error, #dc2626);
+}
+
+@media (max-width: 1024px) {
+  .project-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .project-header {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .project-content {
+    padding: 12px !important;
+  }
+
+  .project-section {
+    padding: 14px;
+  }
+
+  .project-description {
+    padding: 12px;
+  }
+
+  .project-layout {
+    gap: 16px;
+  }
+}

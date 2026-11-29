@@ -1,31 +1,77 @@
-<mat-card>
-  <mat-card-title class="p-4 !flex flex-row items-center gap-3">
-    <span>Projekty</span>
-
-    @if (loading()) {
-      <mat-progress-spinner
-        diameter="20"
-        mode="indeterminate">
-      </mat-progress-spinner>
-    }
-  </mat-card-title>
-  <mat-card-content>
-    <button
-      mat-flat-button
-      class="add-inquiry-button mt-2 mb-4"
-      routerLink="/projects/new">
-      Dodaj zapytanie o projekt
+<mat-card class="client-projects-shell">
+  <header class="projects-heading">
+    <div>
+      <h1>My projects</h1>
+      <p>Follow your projects from idea to completion</p>
+    </div>
+    <button mat-flat-button type="button" routerLink="/projects/new">
+      <mat-icon>add</mat-icon>
+      Add project request
     </button>
+  </header>
 
-    @for (project of projects(); track project.id) {
-      <a
-        [routerLink]="['/projects', project.id]"
-        class="block py-3 taon-client-project">
-        <strong>{{ project.name }}</strong>
-        <span>{{ project.status }}</span>
-      </a>
-    } @empty {
-      <p>Brak projektów.</p>
-    }
-  </mat-card-content>
+  <nav class="project-filters" aria-label="Project filters">
+    <button type="button" [class.selected]="filter === 'all'" (click)="filter = 'all'">
+      All projects · {{ countFilter('all') }}
+    </button>
+    <button type="button" [class.selected]="filter === 'active'" (click)="filter = 'active'">
+      Active · {{ countFilter('active') }}
+    </button>
+    <button type="button" [class.selected]="filter === 'completed'" (click)="filter = 'completed'">
+      Completed · {{ countFilter('completed') }}
+    </button>
+  </nav>
+
+  @if (loading()) {
+    <div class="loading-state">
+      <mat-progress-spinner diameter="36" mode="indeterminate"></mat-progress-spinner>
+    </div>
+  } @else {
+    <div class="project-card-list">
+      @for (project of filteredProjects(); track project.id) {
+        <article class="project-card">
+          <header>
+            <span class="project-icon"><mat-icon>space_dashboard</mat-icon></span>
+            <div class="project-code">
+              <small>PRJ-{{ project.id | number:'3.0' }}</small>
+              <h2>{{ project.name }}</h2>
+            </div>
+            <span class="status-badge" [attr.data-status]="project.status">{{ statusLabel(project.status) }}</span>
+          </header>
+
+          <p class="project-description">{{ project.description }}</p>
+
+          @if (project.status !== 'rejected' && project.status !== 'cancelled') {
+            <div class="progress-track" role="progressbar" [attr.aria-valuenow]="progress(project)" aria-valuemin="0" aria-valuemax="100">
+              <span [style.width.%]="progress(project)"></span>
+            </div>
+            <div class="progress-labels">
+              <span [class.current]="project.status === 'new'">New</span>
+              <span [class.current]="project.status === 'under-review'">Review</span>
+              <span [class.current]="project.status === 'accepted'">Accepted</span>
+              <span [class.current]="project.status === 'in-progress'">In progress</span>
+              <span [class.current]="project.status === 'completed'">Completed</span>
+            </div>
+          }
+
+          <footer>
+            <div class="project-stats">
+              <span><mat-icon>calendar_today</mat-icon>{{ project.createdAt | date:'d MMM y' }}</span>
+              <span><mat-icon>chat_bubble_outline</mat-icon>{{ project.commentCount || 0 }}</span>
+              <span><mat-icon>attach_file</mat-icon>{{ project.attachmentCount || 0 }}</span>
+            </div>
+            <a [routerLink]="['/projects', project.id]" mat-button>
+              View project
+              <mat-icon>arrow_forward</mat-icon>
+            </a>
+          </footer>
+        </article>
+      } @empty {
+        <div class="empty-state">
+          <mat-icon>folder_open</mat-icon>
+          <span>No projects match this filter.</span>
+        </div>
+      }
+    </div>
+  }
 </mat-card>

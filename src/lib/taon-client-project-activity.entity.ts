@@ -1,3 +1,4 @@
+//#region imports
 import {
   Column,
   CreateDateColumn,
@@ -7,6 +8,7 @@ import {
   TaonEntity,
   UpdateDateColumn,
 } from 'taon/src';
+//#endregion
 
 @TaonEntity({
   className: 'TaonClientProjectActivityEntity',
@@ -29,6 +31,16 @@ export class TaonClientProjectActivityEntity extends TaonBaseEntity<TaonClientPr
   userId: number;
 
   //#region @websql
+  @Column({ type: 'integer', default: 0 })
+  //#endregion
+  actorId: number;
+
+  //#region @websql
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  //#endregion
+  eventKey: string | null;
+
+  //#region @websql
   @Column({ type: 'varchar', length: 40 })
   //#endregion
   activityType:
@@ -36,13 +48,20 @@ export class TaonClientProjectActivityEntity extends TaonBaseEntity<TaonClientPr
     | 'status-change'
     | 'restored'
     | 'created'
-    | 'archived';
+    | 'archived'
+    | 'assignment';
 
   //#region @websql
   @Index()
   @Column({ type: 'boolean', default: false })
   //#endregion
   isRead: boolean;
+
+  //#region @websql
+  @Index()
+  @Column({ type: 'boolean', default: false })
+  //#endregion
+  manualUnread: boolean;
 
   @CreateDateColumn()
   createdAt: Date;

@@ -1,3 +1,4 @@
+//#region imports
 import {
   Column,
   CreateDateColumn,
@@ -6,6 +7,7 @@ import {
   TaonBaseEntity,
   TaonEntity,
 } from 'taon/src';
+//#endregion
 
 @TaonEntity({
   className: 'TaonClientProjectAttachmentEntity',

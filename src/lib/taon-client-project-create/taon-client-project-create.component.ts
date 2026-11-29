@@ -1,3 +1,4 @@
+//#region imports
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import {
   FormsModule,
@@ -16,6 +17,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { TaonClientProjectsApiService } from '../taon-client-projects-api.service';
 import type { TaonClientProjectsEntity } from '../taon-client-projects.entity';
+//#endregion
 
 @Component({
   selector: 'taon-client-project-create',
@@ -40,6 +42,8 @@ export class TaonClientProjectCreateComponent {
 
   sending = false;
 
+  readonly pendingFiles = signal<File[]>([]);
+
   readonly form = this.fb.nonNullable.group({
     name: ['', Validators.required],
     contactName: [''],
@@ -48,11 +52,19 @@ export class TaonClientProjectCreateComponent {
     description: ['', [Validators.required, Validators.minLength(10)]],
   });
 
+  selectAttachments(event: Event) {
+    const input = event.target as HTMLInputElement;
+    this.pendingFiles.set(Array.from(input.files || []));
+  }
+
   async submit() {
     if (this.form.invalid) return;
     this.sending = true;
     try {
       const project = await this.api.create(this.form.getRawValue());
+      for (const file of this.pendingFiles()) {
+        await this.api.uploadAttachment(project.id, file);
+      }
       await this.router.navigate(['/projects', project.id]);
     } finally {
       this.sending = false;

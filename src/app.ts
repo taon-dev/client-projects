@@ -31,17 +31,16 @@ import {
   provideRouter,
   Router,
   RouterLinkActive,
-  RouterModule,
   RouterOutlet,
-  ActivatedRoute,
-  Routes,
-  Route,
   withHashLocation,
   withComponentInputBinding,
 } from '@angular/router';
+import { RouterModule, ActivatedRoute, Routes, Route } from '@angular/router'; // @browser
 import { provideServiceWorker } from '@angular/service-worker';
-import { provideServerRendering, withRoutes } from '@angular/ssr';
-import { RenderMode, ServerRoute } from '@angular/ssr';
+import { provideServerRendering } from '@angular/ssr';
+import { withRoutes } from '@angular/ssr'; // @browser
+import { RenderMode } from '@angular/ssr';
+import { ServerRoute } from '@angular/ssr'; // @browser
 import Aura from '@primeng/themes/aura'; // @browser
 import { Translation, TranslationManager } from '@taon-dev/i18n/src';
 // TranslationManager.globalDefautlLanguageOverride = 'pl-PL';
@@ -53,7 +52,6 @@ import {
   TaonBaseContext,
   TAON_CONTEXT,
   EndpointContext,
-  TaonBaseAngularService,
   TaonEntity,
   StringColumn,
   TaonBaseAbstractEntity,
@@ -64,6 +62,7 @@ import {
   TaonBaseMigration,
   TaonContext,
 } from 'taon/src';
+import { TaonBaseAngularService } from 'taon/src'; // @browser
 import { TaonAdminService, TaonAdmin } from 'taon/src'; // @browser
 import { TaonStor } from 'taon-storage/src';
 import {
@@ -88,6 +87,7 @@ const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP, {
 //#endregion
 
 //#region client-projects component
+
 //#region @browser
 @Component({
   selector: 'app-root',
@@ -322,6 +322,7 @@ export class ClientProjectsApp implements OnInit {
   }
 }
 //#endregion
+
 //#endregion
 
 //#region  client-projects api service
@@ -345,6 +346,7 @@ export class UserApiService extends TaonBaseAngularService {
 //#endregion
 
 //#region  client-projects routes
+
 //#region @browser
 export const ClientProjectsServerRoutes: ServerRoute[] = [
   {
@@ -364,7 +366,34 @@ export const ClientProjectsClientRoutes: Routes = [
     },
   },
   // PUT ALL ROUTES HERE
-  // @placeholder-for-routes
+  {
+    path: 'projects',
+    loadComponent: () =>
+      import('./lib/taon-client-projects-manager/taon-client-projects-manager.component').then(
+        module => module.TaonClientProjectsManagerComponent,
+      ),
+  },
+  {
+    path: 'projects/:id',
+    loadComponent: () =>
+      import('./lib/taon-client-project-details/taon-client-project-details.component').then(
+        module => module.TaonClientProjectDetailsComponent,
+      ),
+  },
+  {
+    path: 'backoffice/projects',
+    loadComponent: () =>
+      import('./lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component').then(
+        module => module.TaonProjectsManagerBackofficeComponent,
+      ),
+  },
+  {
+    path: 'backoffice/projects/:id',
+    loadComponent: () =>
+      import('./lib/taon-client-project-details-backoffice/taon-client-project-details-backoffice.component').then(
+        module => module.TaonClientProjectDetailsBackofficeComponent,
+      ),
+  },
 
   // uncomment this to have NOT FOUND route
   // {
@@ -373,9 +402,11 @@ export const ClientProjectsClientRoutes: Routes = [
   // },
 ];
 //#endregion
+
 //#endregion
 
 //#region  client-projects app configs
+
 //#region @browser
 export const ClientProjectsAppConfig: ApplicationConfig = {
   providers: [
@@ -419,6 +450,7 @@ export const ClientProjectsConfig = mergeApplicationConfig(
   ClientProjectsServerConfig,
 );
 //#endregion
+
 //#endregion
 
 //#region  client-projects entity
@@ -544,6 +576,7 @@ export const ClientProjectsStartFunction = async (
   //#endregion
 
   //#region @backend
+
   //#region @esmRemove
   if (
     startParams?.onlyMigrationRun ||
@@ -552,12 +585,15 @@ export const ClientProjectsStartFunction = async (
     process.exit(0);
   }
   //#endregion
+
   //#endregion
 
   //#region @backend
+
   //#region @esmRemove
   console.log(`Hello in NodeJs backend! os=${os.platform()}`);
   //#endregion
+
   //#endregion
 };
 //#endregion

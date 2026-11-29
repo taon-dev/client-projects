@@ -1,3 +1,210 @@
-.taon-client-project {
-  border: 1px solid gray;
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.client-projects-shell {
+  border-radius: 18px;
+  padding: 16px;
+  background: var(--mat-app-background-color);
+}
+
+.projects-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.projects-heading h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.projects-heading p {
+  margin: 5px 0 0;
+  opacity: 0.68;
+}
+
+.project-filters {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.project-filters button {
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 999px;
+  padding: 8px 12px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.project-filters button.selected {
+  border-color: transparent;
+  background: #17172f;
+  color: white;
+}
+
+.project-card-list {
+  display: grid;
+  gap: 10px;
+}
+
+.project-card {
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.project-card header {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 10px;
+  color: #c2185b;
+  background: #fde8f3;
+}
+
+.project-code small {
+  opacity: 0.68;
+}
+
+.project-code h2 {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+}
+
+.status-badge {
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: #edf0f4;
+  font-size: 0.78rem;
+  text-transform: capitalize;
+}
+
+.status-badge[data-status='new'] { color: #1557d0; background: #e7efff; }
+.status-badge[data-status='under-review'] { color: #9a6500; background: #fff2d6; }
+.status-badge[data-status='accepted'] { color: #5d3db4; background: #eee9ff; }
+.status-badge[data-status='in-progress'] { color: #814aa7; background: #f3e9fb; }
+.status-badge[data-status='completed'] { color: #13704d; background: #daf4e7; }
+.status-badge[data-status='rejected'],
+.status-badge[data-status='cancelled'] { color: #a12a3a; background: #fde8ea; }
+
+.project-description {
+  margin: 12px 0;
+  opacity: 0.72;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.progress-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e7e9ed;
+}
+
+.progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #ef8ebb;
+}
+
+.progress-labels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 6px;
+  font-size: 0.72rem;
+  opacity: 0.58;
+}
+
+.progress-labels span:nth-child(n+2) {
+  text-align: center;
+}
+
+.progress-labels span:last-child {
+  text-align: right;
+}
+
+.progress-labels .current {
+  color: #c2185b;
+  opacity: 1;
+  font-weight: 700;
+}
+
+.project-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  margin-top: 12px;
+  padding-top: 10px;
+}
+
+.project-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.68;
+  font-size: 0.78rem;
+}
+
+.project-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.loading-state,
+.empty-state {
+  display: grid;
+  min-height: 280px;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  opacity: 0.68;
+}
+
+@container (max-width: 600px) {
+  .projects-heading {
+    flex-direction: column;
+  }
+
+  .project-filters {
+    overflow-x: auto;
+  }
+
+  .project-filters button {
+    white-space: nowrap;
+  }
+
+  .project-card header {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .project-card header .status-badge {
+    grid-column: 2;
+  }
+
+  .progress-labels {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .progress-labels span:nth-child(n+4) {
+    display: none;
+  }
 }

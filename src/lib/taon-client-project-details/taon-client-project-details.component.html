@@ -1,47 +1,280 @@
-<mat-card>
+<mat-card class="project-card">
   @if (loading()) {
-    <mat-progress-spinner
-      diameter="32"
-      mode="indeterminate"></mat-progress-spinner>
-  } @else if (project()) {
-    <mat-card-title class="p-4">{{ project()!.name }}</mat-card-title>
-    <mat-card-content>
-      <p><strong class="font-bold">Status:</strong> {{ project()!.status }}</p>
-      <p class="p-4 bg-white mb-2">{{ project()!.description }}</p>
-      @if (!project()!.acceptedAt && !project()!.archivedAt) {
-        <button
-          mat-stroked-button
-          [routerLink]="['/projects', project()!.id, 'edit']">
-          Edytuj
-        </button>
-      }
-      @if (!project()!.archivedAt) {
-        <button
-          mat-stroked-button
-          (click)="archive()">
-          Archiwizuj
-        </button>
-      }
-      <div>
-        @for (comment of comments(); track comment.id) {
-          <p>
-            <strong>{{ comment.authorType }}</strong
-            >: {{ comment.body }}
-          </p>
+    <div class="flex min-h-64 items-center justify-center">
+      <mat-progress-spinner
+        diameter="40"
+        mode="indeterminate">
+      </mat-progress-spinner>
+    </div>
+  } @else if (project(); as p) {
+    <div class="project-header">
+      <div class="min-w-0 flex-1">
+        <div class="project-label">Project details</div>
+
+        <h1 class="project-title">{{ p.name }}</h1>
+
+        <span
+          class="status-badge"
+          [attr.data-status]="p.status">
+          <span class="status-dot"></span>
+          {{ p.status }}
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        @if (!p.acceptedAt && !p.archivedAt) {
+          <button
+            mat-stroked-button
+            [routerLink]="['/projects', p.id, 'edit']">
+            <mat-icon>edit</mat-icon>
+            Edit
+          </button>
         }
-        <mat-form-field class="w-full mt-2"
-          ><mat-label>Komentarz</mat-label
-          ><textarea
-            class="bg-white"
-            matInput
-            [(ngModel)]="commentDraft"
-            rows="3"></textarea>
-        </mat-form-field>
+
         <button
           mat-stroked-button
-          (click)="sendComment()">
-          Dodaj komentarz
+          (click)="markUnread()">
+          <mat-icon>mark_email_unread</mat-icon>
+          Mark as unread
         </button>
+
+        @if (configuration?.showAdministratorActions && !p.archivedAt) {
+          <button
+            mat-stroked-button
+            class="archive-button"
+            (click)="archive()">
+            <mat-icon>archive</mat-icon>
+            Archive
+          </button>
+        }
+      </div>
+    </div>
+
+    <mat-card-content class="project-content">
+      <div class="project-layout">
+        <div class="flex min-w-0 flex-col gap-6">
+          <section class="project-section">
+            <h2 class="section-title">
+              <mat-icon>description</mat-icon>
+              Description
+            </h2>
+
+            <div class="project-description bg-white p-8">
+              {{ p.description }}
+            </div>
+          </section>
+
+          <section class="project-section">
+            <h2 class="section-title">
+              <mat-icon>forum</mat-icon>
+              Comments
+
+              <span class="count-badge">
+                {{ comments().length }}
+              </span>
+            </h2>
+
+            <div class="flex flex-col gap-3">
+              @for (comment of comments(); track comment.id) {
+                <div class="comment-card">
+                  <div class="comment-avatar">
+                    <mat-icon>person</mat-icon>
+                  </div>
+
+                  <div class="min-w-0 flex-1">
+                    <div class="comment-author">
+                      {{ comment.authorType }}
+                    </div>
+
+                    <div class="comment-body">
+                      {{ comment.body }}
+                    </div>
+                  </div>
+                </div>
+              } @empty {
+                <div class="empty-state">
+                  <mat-icon>chat_bubble_outline</mat-icon>
+                  <span>No comments yet.</span>
+                </div>
+              }
+            </div>
+
+            <div class="comment-editor">
+              <h3 class="mb-4 font-semibold">Add a comment</h3>
+
+              @if (configuration?.showStatusChange) {
+                <mat-form-field
+                  appearance="outline"
+                  class="w-full">
+                  <mat-label>Change status</mat-label>
+
+                  <mat-select [(ngModel)]="statusChange">
+                    @for (status of statusOptions; track status) {
+                      <mat-option [value]="status">
+                        {{ status }}
+                      </mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              }
+
+              <mat-form-field
+                appearance="outline"
+                class="w-full">
+                <mat-label>Comment</mat-label>
+
+                <textarea
+                  matInput
+                  [(ngModel)]="commentDraft"
+                  placeholder="Write your comment..."
+                  rows="4">
+                </textarea>
+              </mat-form-field>
+
+              <div class="flex justify-end">
+                <button
+                  mat-flat-button
+                  (click)="sendComment()">
+                  <mat-icon>send</mat-icon>
+                  Add comment
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="flex min-w-0 flex-col gap-4">
+          <mat-expansion-panel
+            class="project-panel"
+            [expanded]="true">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <div class="flex items-center gap-2">
+                  <mat-icon>attach_file</mat-icon>
+                  <span>Attachments</span>
+
+                  <span class="count-badge">
+                    {{ attachments().length }}
+                  </span>
+                </div>
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+
+            <div class="flex flex-col gap-3">
+              @for (attachment of attachments(); track attachment.id) {
+                <div class="attachment-card">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <div class="attachment-icon">
+                      <mat-icon>insert_drive_file</mat-icon>
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                      <div
+                        class="truncate font-medium"
+                        [title]="attachment.fileName">
+                        {{ attachment.fileName }}
+                      </div>
+
+                      <div class="text-xs opacity-60">
+                        {{ attachment.sizeBytes || 0 }} bytes
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap justify-end gap-1">
+                    <a
+                      mat-button
+                      [href]="
+                        '/TaonClientProjectAttachmentController/download?key=' +
+                        attachment.storageKey
+                      ">
+                      <mat-icon>download</mat-icon>
+                      Download
+                    </a>
+
+                    @if (!p.acceptedAt) {
+                      <button
+                        mat-button
+                        type="button"
+                        class="danger-button"
+                        (click)="removeAttachment(attachment)">
+                        <mat-icon>delete_outline</mat-icon>
+                        Remove
+                      </button>
+                    }
+                  </div>
+                </div>
+              } @empty {
+                <div class="empty-state">
+                  <mat-icon>folder_open</mat-icon>
+                  <span>No attachments.</span>
+                </div>
+              }
+
+              <label class="upload-area">
+                <mat-icon>cloud_upload</mat-icon>
+
+                <span class="font-semibold"> Upload attachments </span>
+
+                <span class="text-xs opacity-60">
+                  Select one or multiple files
+                </span>
+
+                <input
+                  type="file"
+                  class="sr-only"
+                  multiple
+                  (change)="selectAttachments($event)" />
+              </label>
+            </div>
+          </mat-expansion-panel>
+
+          <mat-expansion-panel
+            class="project-panel"
+            [expanded]="true">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <div class="flex items-center gap-2">
+                  <mat-icon>history</mat-icon>
+                  <span>Status history</span>
+
+                  <span class="count-badge">
+                    {{ statusHistory().length }}
+                  </span>
+                </div>
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+
+            <div class="status-timeline">
+              @for (history of statusHistory(); track history.id) {
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+
+                  <div class="flex flex-col gap-1">
+                    <span class="text-xs opacity-60">
+                      {{ history.previousStatus }}
+                    </span>
+
+                    <div class="flex items-center gap-2">
+                      <mat-icon class="timeline-arrow">
+                        subdirectory_arrow_right
+                      </mat-icon>
+
+                      <span class="font-semibold">
+                        {{ history.newStatus }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              } @empty {
+                <div class="empty-state">
+                  <mat-icon>history</mat-icon>
+                  <span>No status changes.</span>
+                </div>
+              }
+            </div>
+          </mat-expansion-panel>
+        </aside>
       </div>
     </mat-card-content>
   }

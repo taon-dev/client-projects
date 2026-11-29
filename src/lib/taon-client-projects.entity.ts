@@ -1,3 +1,4 @@
+//#region imports
 import {
   Column,
   CreateDateColumn,
@@ -10,12 +11,23 @@ import {
 } from 'taon/src';
 
 import { TaonClientProjectStatus } from './taon-client-project-status';
+//#endregion
 
 @TaonEntity({
   className: 'TaonClientProjectsEntity',
   createTable: true,
 })
 export class TaonClientProjectsEntity extends TaonBaseAbstractEntity<TaonClientProjectsEntity> {
+  restricted?: boolean;
+
+  assignmentCount?: number;
+
+  commentCount?: number;
+
+  attachmentCount?: number;
+
+  canAssignAdministrators?: boolean;
+
   //#region @websql
   @Index()
   @Column({ type: 'integer' })

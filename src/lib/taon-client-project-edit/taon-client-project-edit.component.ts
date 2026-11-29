@@ -1,3 +1,4 @@
+//#region imports
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import {
   FormsModule,
@@ -16,6 +17,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { TaonClientProjectsApiService } from '../taon-client-projects-api.service';
 import type { TaonClientProjectsEntity } from '../taon-client-projects.entity';
+//#endregion
 
 @Component({
   selector: 'taon-client-project-edit',
