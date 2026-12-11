@@ -1,0 +1,54 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:4
+msgid "Activity"
+msgstr "Activity"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:5
+msgid "Recent updates across your projects and conversations"
+msgstr "Recent updates across your projects and conversations"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:9
+msgid "Mark all as read"
+msgstr "Mark all as read"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:13
+msgid "Activity filters"
+msgstr "Activity filters"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:14
+msgid "All activity"
+msgstr "All activity"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:15
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:33
+msgid "Unread"
+msgstr "Unread"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:16
+msgid "Projects"
+msgstr "Projects"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:17
+msgid "Messages"
+msgstr "Messages"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:29
+msgid "Project #[[ projectId ]]"
+msgstr "Project #[[ projectId ]]"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:41
+msgid "No activity yet."
+msgstr "No activity yet."
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:47
+msgid "Previous page"
+msgstr "Previous page"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:51
+msgid "Next page"
+msgstr "Next page"

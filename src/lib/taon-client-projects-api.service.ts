@@ -32,7 +32,7 @@ export class TaonClientProjectsApiService extends TaonBaseAngularService {
   async list(archived = false): Promise<TaonClientProjectsEntity[]> {
     const response = await this.controller.list(archived).request!();
     if (response.statusCode >= 400)
-      throw new Error(response.responseText || 'Unable to load projects.');
+      throw new Error(response.responseText || t.gettext('Unable to load projects.'));
     return response.body?.json || [];
   }
 
@@ -45,7 +45,7 @@ export class TaonClientProjectsApiService extends TaonBaseAngularService {
   async get(id: number): Promise<TaonClientProjectsEntity> {
     const response = await this.controller.get(id).request!();
     if (response.statusCode >= 400 || !response.body?.json)
-      throw new Error(response.responseText || 'Unable to load project.');
+      throw new Error(response.responseText || t.gettext('Unable to load project.'));
     return response.body.json;
   }
 
@@ -58,7 +58,7 @@ export class TaonClientProjectsApiService extends TaonBaseAngularService {
   }): Promise<TaonClientProjectsEntity> {
     const response = await this.controller.create(input).request!();
     if (response.statusCode >= 400 || !response.body?.json)
-      throw new Error(response.responseText || 'Unable to create project.');
+      throw new Error(response.responseText || t.gettext('Unable to create project.'));
     return response.body.json;
   }
 
@@ -68,21 +68,21 @@ export class TaonClientProjectsApiService extends TaonBaseAngularService {
   ): Promise<TaonClientProjectsEntity> {
     const response = await this.controller.update(id, input as any).request!();
     if (response.statusCode >= 400 || !response.body?.json)
-      throw new Error(response.responseText || 'Unable to update project.');
+      throw new Error(response.responseText || t.gettext('Unable to update project.'));
     return response.body.json;
   }
 
   async archive(id: number): Promise<TaonClientProjectsEntity> {
     const response = await this.controller.archive(id).request!();
     if (response.statusCode >= 400 || !response.body?.json)
-      throw new Error(response.responseText || 'Unable to archive project.');
+      throw new Error(response.responseText || t.gettext('Unable to archive project.'));
     return response.body.json;
   }
 
   async restore(id: number): Promise<TaonClientProjectsEntity> {
     const response = await this.controller.restore(id).request!();
     if (response.statusCode >= 400 || !response.body?.json)
-      throw new Error(response.responseText || 'Unable to restore project.');
+      throw new Error(response.responseText || t.gettext('Unable to restore project.'));
     return response.body.json;
   }
 
@@ -95,7 +95,7 @@ export class TaonClientProjectsApiService extends TaonBaseAngularService {
   async comments(projectId: number): Promise<TaonClientProjectCommentEntity[]> {
     const response = await this.controller.comments(projectId).request!();
     if (response.statusCode >= 400)
-      throw new Error(response.responseText || 'Unable to load comments.');
+      throw new Error(response.responseText || t.gettext('Unable to load comments.'));
     return response.body?.json || [];
   }
 
@@ -107,7 +107,7 @@ export class TaonClientProjectsApiService extends TaonBaseAngularService {
     const response = await this.controller.comment({ projectId, body, status })
       .request!();
     if (response.statusCode >= 400 || !response.body?.json)
-      throw new Error(response.responseText || 'Unable to add comment.');
+      throw new Error(response.responseText || t.gettext('Unable to add comment.'));
     return response.body.json;
   }
 
@@ -117,14 +117,14 @@ export class TaonClientProjectsApiService extends TaonBaseAngularService {
   ): Promise<TaonClientProjectCommentEntity> {
     const response = await this.controller.editComment(id, { body }).request!();
     if (response.statusCode >= 400 || !response.body?.json)
-      throw new Error(response.responseText || 'Unable to edit comment.');
+      throw new Error(response.responseText || t.gettext('Unable to edit comment.'));
     return response.body.json;
   }
 
   async deleteComment(id: number): Promise<void> {
     const response = await this.controller.deleteComment(id).request!();
     if (response.statusCode >= 400)
-      throw new Error(response.responseText || 'Unable to delete comment.');
+      throw new Error(response.responseText || t.gettext('Unable to delete comment.'));
   }
 
   async attachments(
@@ -182,7 +182,7 @@ export class TaonClientProjectsApiService extends TaonBaseAngularService {
     }).request!();
     if (response.statusCode >= 400)
       throw new Error(
-        response.responseText || 'Unable to update project assignments.',
+        response.responseText || t.gettext('Unable to update project assignments.'),
       );
     return response.body?.json || [];
   }

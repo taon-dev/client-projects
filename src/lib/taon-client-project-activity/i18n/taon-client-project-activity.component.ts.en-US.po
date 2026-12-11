@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:46
+msgid "User"
+msgstr "User"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:48
+msgid "[[ actorName ]] added a comment"
+msgstr "[[ actorName ]] added a comment"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:50
+msgid "[[ actorName ]] changed an assignment"
+msgstr "[[ actorName ]] changed an assignment"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:52
+msgid "[[ actorName ]] changed the project status"
+msgstr "[[ actorName ]] changed the project status"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:54
+msgid "[[ actorName ]] submitted a new project request"
+msgstr "[[ actorName ]] submitted a new project request"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:56
+msgid "[[ actorName ]] archived the project"
+msgstr "[[ actorName ]] archived the project"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:58
+msgid "[[ actorName ]] restored the project"
+msgstr "[[ actorName ]] restored the project"
+
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:59
+msgid "[[ actorName ]] sent a new message"
+msgstr "[[ actorName ]] sent a new message"

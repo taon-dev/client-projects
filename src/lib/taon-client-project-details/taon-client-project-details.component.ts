@@ -17,11 +17,15 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { forkJoin, switchMap } from 'rxjs';
+import { Translation } from '@taon-dev/i18n/src';
+import { Taon } from 'taon/src';
 
 import { TaonClientProjectStatus } from '../taon-client-project-status';
 import { TaonClientProjectsApiService } from '../taon-client-projects-api.service';
 import type { TaonClientProjectsEntity } from '../taon-client-projects.entity';
 //#endregion
+
+const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
 
 export interface TaonClientProjectDetailsConfiguration {
   showStatusChange?: boolean;
@@ -49,6 +53,8 @@ export interface TaonClientProjectDetailsConfiguration {
   providers: [TaonClientProjectsApiService],
 })
 export class TaonClientProjectDetailsComponent implements OnInit {
+  readonly t = t.for(this);
+
   @Input() configuration: TaonClientProjectDetailsConfiguration = {
     showStatusChange: false,
     showAdministratorActions: false,
@@ -126,6 +132,18 @@ export class TaonClientProjectDetailsComponent implements OnInit {
     await this.api.removeAttachment(attachment.storageKey);
     const project = this.project();
     if (project) this.attachments.set(await this.api.attachments(project.id));
+  }
+
+  statusLabel(status: string): string {
+    return {
+      new: this.t.gettext('New'),
+      'under-review': this.t.gettext('Under review'),
+      accepted: this.t.gettext('Accepted'),
+      'in-progress': this.t.gettext('In progress'),
+      completed: this.t.gettext('Completed'),
+      rejected: this.t.gettext('Rejected'),
+      cancelled: this.t.gettext('Cancelled'),
+    }[status] || status;
   }
 
   async markUnread() {

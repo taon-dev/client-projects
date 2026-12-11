@@ -18,10 +18,14 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, exhaustMap, finalize, of, timer } from 'rxjs';
+import { Translation } from '@taon-dev/i18n/src';
+import { Taon } from 'taon/src';
 
 import { TaonClientProjectsApiService } from '../taon-client-projects-api.service';
 import type { TaonClientProjectsEntity } from '../taon-client-projects.entity';
 //#endregion
+
+const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
 
 @Component({
   selector: 'taon-client-projects-manager',
@@ -42,6 +46,8 @@ import type { TaonClientProjectsEntity } from '../taon-client-projects.entity';
   providers: [TaonClientProjectsApiService],
 })
 export class TaonClientProjectsManagerComponent implements OnInit {
+  readonly t = t.for(this);
+
   private readonly api = inject(TaonClientProjectsApiService);
 
   readonly projects = signal<TaonClientProjectsEntity[]>([]);
@@ -99,13 +105,13 @@ export class TaonClientProjectsManagerComponent implements OnInit {
 
   statusLabel(status: string): string {
     return {
-      new: 'New',
-      'under-review': 'Under review',
-      accepted: 'Accepted',
-      'in-progress': 'In progress',
-      completed: 'Completed',
-      rejected: 'Rejected',
-      cancelled: 'Cancelled',
+      new: this.t.gettext('New'),
+      'under-review': this.t.gettext('Under review'),
+      accepted: this.t.gettext('Accepted'),
+      'in-progress': this.t.gettext('In progress'),
+      completed: this.t.gettext('Completed'),
+      rejected: this.t.gettext('Rejected'),
+      cancelled: this.t.gettext('Cancelled'),
     }[status] || status;
   }
 }

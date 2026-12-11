@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-project-assignment-dialog/taon-project-assignment-dialog.component.html:1
+msgid "Assign administrators"
+msgstr "Przypisz administratorów"
+
+#: src/lib/taon-project-assignment-dialog/taon-project-assignment-dialog.component.html:5
+msgid "Search administrators"
+msgstr "Szukaj administratorów"
+
+#: src/lib/taon-project-assignment-dialog/taon-project-assignment-dialog.component.html:20
+msgid "Removing all assignments returns this project to the shared administrator pool."
+msgstr "Usunięcie wszystkich przypisań zwraca ten projekt do wspólnej puli administratorów."
+
+#: src/lib/taon-project-assignment-dialog/taon-project-assignment-dialog.component.html:24
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: src/lib/taon-project-assignment-dialog/taon-project-assignment-dialog.component.html:27
+msgid "Save"
+msgstr "Zapisz"

@@ -2,23 +2,31 @@
 import { Utils } from 'tnp-core/src';
 import { CommandType, executeCommand } from 'tnp-helpers/src';
 import type { ExtensionContext } from 'vscode';
+import { Translation } from '@taon-dev/i18n/src';
+import { Taon } from 'taon/src';
 //#endregion
+
+const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
 
 const group = 'ClientProjects CLI essentials';
 
 export const commands: CommandType[] = (
   [
     {
-      title: 'hello world ClientProjects',
+      title: t.gettext('hello world ClientProjects'),
+      command: `extension.${Utils.camelize(group)}.${Utils.camelize('hello world ClientProjects')}`,
       exec: ({ vscode }) => {
-        vscode.window.showInformationMessage('Hello World! ClientProjects');
+        vscode.window.showInformationMessage(t.gettext('Hello World! ClientProjects'));
       },
     },
     {
-      title: 'hey ClientProjects! show platform',
+      title: t.gettext('hey ClientProjects! show platform'),
+      command: `extension.${Utils.camelize(group)}.${Utils.camelize('hey ClientProjects! show platform')}`,
       exec: ({ vscode }) => {
         vscode.window.showInformationMessage(
-          `ClientProjects platform is "${process.platform}"`,
+          t.gettext('ClientProjects platform is "[[ platform ]]"', {
+            platform: process.platform,
+          }),
         );
       },
     },

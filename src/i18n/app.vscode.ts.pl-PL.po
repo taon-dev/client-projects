@@ -1,0 +1,21 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/app.vscode.ts:16
+msgid "hello world ClientProjects"
+msgstr "Witaj świecie, ClientProjects"
+
+#: src/app.vscode.ts:19
+msgid "Hello World! ClientProjects"
+msgstr "Witaj świecie! ClientProjects"
+
+#: src/app.vscode.ts:23
+msgid "hey ClientProjects! show platform"
+msgstr "Hej, ClientProjects! Pokaż platformę"
+
+#: src/app.vscode.ts:27
+msgid "ClientProjects platform is \"[[ platform ]]\""
+msgstr "Platforma ClientProjects to „[[ platform ]]”"

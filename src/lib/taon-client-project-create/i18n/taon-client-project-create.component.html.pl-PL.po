@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:2
+msgid "Add project request"
+msgstr "Dodaj zgłoszenie projektu"
+
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:6
+msgid "Project name"
+msgstr "Nazwa projektu"
+
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:10
+msgid "Full name"
+msgstr "Imię i nazwisko"
+
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:14
+msgid "Budget"
+msgstr "Budżet"
+
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:18
+msgid "Currency"
+msgstr "Waluta"
+
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:26
+msgid "Project description"
+msgstr "Opis projektu"
+
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:34
+msgid "Add project"
+msgstr "Dodaj projekt"

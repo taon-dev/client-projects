@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:12
+msgid "Project details"
+msgstr "Project details"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:30
+msgid "Edit"
+msgstr "Edit"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:38
+msgid "Mark as unread"
+msgstr "Mark as unread"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:47
+msgid "Archive"
+msgstr "Archive"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:59
+msgid "Description"
+msgstr "Description"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:70
+msgid "Comments"
+msgstr "Comments"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:97
+msgid "No comments yet."
+msgstr "No comments yet."
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:103
+msgid "Add a comment"
+msgstr "Add a comment"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:109
+msgid "Change status"
+msgstr "Change status"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:124
+msgid "Comment"
+msgstr "Comment"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:129
+msgid "Write your comment..."
+msgstr "Write your comment..."
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:139
+msgid "Add comment"
+msgstr "Add comment"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:154
+msgid "Attachments"
+msgstr "Attachments"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:179
+msgid "[[ size ]] bytes"
+msgstr "[[ size ]] bytes"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:192
+msgid "Download"
+msgstr "Download"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:202
+msgid "Remove"
+msgstr "Remove"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:210
+msgid "No attachments."
+msgstr "No attachments."
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:217
+msgid "Upload attachments"
+msgstr "Upload attachments"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:220
+msgid "Select one or multiple files"
+msgstr "Select one or multiple files"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:239
+msgid "Status history"
+msgstr "Status history"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:272
+msgid "No status changes."
+msgstr "No status changes."

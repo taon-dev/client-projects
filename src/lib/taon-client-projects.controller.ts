@@ -1,4 +1,5 @@
 //#region imports
+import { Translation } from '@taon-dev/i18n/src';
 import {
   TaonAuthContextRepository,
   TaonSessionCoreGroups,
@@ -142,6 +143,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     userId: number,
     isAdmin: boolean,
     isSuperUser = false,
+    t: Translation,
   ) {
     const project = await this.repository(TaonClientProjectsEntity).findOne({
       where: { id: projectId },
@@ -149,13 +151,13 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     if (!project) {
       Taon.error({
         status: getStatusCode(HttpStatusEnum.NOT_FOUND),
-        message: 'Project not found.',
+        message: t.gettext('Project not found.'),
       });
     }
     if (!isAdmin && project.clientId !== userId) {
       Taon.error({
         status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-        message: 'Project access denied.',
+        message: t.gettext('Project access denied.'),
       });
     }
     if (isAdmin && !isSuperUser && project.clientId !== userId) {
@@ -170,7 +172,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
       ) {
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'Project access denied.',
+          message: t.gettext('Project access denied.'),
         });
       }
     }
@@ -182,7 +184,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     @Query('archived') archived?: boolean,
   ): Taon.Response<TaonClientProjectsEntity[]> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       const isArchived = String(archived) === 'true';
       const repo = this.repository(TaonClientProjectsEntity);
@@ -242,13 +244,14 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
   @GET()
   get(@Query('id') id: number): Taon.Response<TaonClientProjectsEntity | null> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       return this.requireProject(
         Number(id),
         current.id,
         current.isAdmin,
         current.isSuperUser,
+        t,
       ) as any;
     };
     //#endregion
@@ -257,20 +260,20 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
   @POST()
   create(@Body() input: ProjectInput): Taon.Response<TaonClientProjectsEntity> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       const name = input?.name?.trim();
       const description = input?.description?.trim();
       if (!name || !description || description.length < 10) {
         Taon.error({
           status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-          message: 'Project name and description are required.',
+          message: t.gettext('Project name and description are required.'),
         });
       }
       if (input?.budgetAmount != null && Number(input.budgetAmount) < 0) {
         Taon.error({
           status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-          message: 'Budget cannot be negative.',
+          message: t.gettext('Budget cannot be negative.'),
         });
       }
       const project = await this.repository(TaonClientProjectsEntity).save(
@@ -304,25 +307,28 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     @Body() input: ProjectInput,
   ): Taon.Response<TaonClientProjectsEntity> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       const project = await this.requireProject(
         Number(id),
         current.id,
         current.isAdmin,
         current.isSuperUser,
+        t,
       );
       if (!current.isAdmin && project.acceptedAt) {
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'Project information is read-only after acceptance.',
+          message: t.gettext(
+            'Project information is read-only after acceptance.',
+          ),
         });
       }
       if (input?.name !== undefined) {
         if (!input.name.trim())
           Taon.error({
             status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-            message: 'Project name is required.',
+            message: t.gettext('Project name is required.'),
           });
         project.name = input.name.trim();
       }
@@ -330,7 +336,9 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
         if (input.description.trim().length < 10)
           Taon.error({
             status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-            message: 'Description must contain at least 10 characters.',
+            message: t.gettext(
+              'Description must contain at least 10 characters.',
+            ),
           });
         project.description = input.description.trim();
       }
@@ -340,7 +348,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
         if (input.budgetAmount != null && Number(input.budgetAmount) < 0)
           Taon.error({
             status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-            message: 'Budget cannot be negative.',
+            message: t.gettext('Budget cannot be negative.'),
           });
         project.budgetAmount =
           input.budgetAmount == null ? null : Number(input.budgetAmount);
@@ -356,18 +364,19 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
   @POST()
   archive(@Query('id') id: number): Taon.Response<TaonClientProjectsEntity> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       if (!current.isAdmin)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'Only administrators can archive projects.',
+          message: t.gettext('Only administrators can archive projects.'),
         });
       const project = await this.requireProject(
         Number(id),
         current.id,
         current.isAdmin,
         current.isSuperUser,
+        t,
       );
       if (project.archivedAt) return project as any;
       project.archivedAt = new Date();
@@ -389,18 +398,19 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
   @POST()
   restore(@Query('id') id: number): Taon.Response<TaonClientProjectsEntity> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       if (!current.isAdmin)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'Only administrators can restore projects.',
+          message: t.gettext('Only administrators can restore projects.'),
         });
       const project = await this.requireProject(
         Number(id),
         current.id,
         true,
         current.isSuperUser,
+        t,
       );
       if (!project.archivedAt) return project as any;
       const archivedAt = project.archivedAt.getTime();
@@ -425,15 +435,18 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     @Query('projectId') projectId: number,
   ): Taon.Response<TaonClientProjectCommentEntity[]> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       await this.requireProject(
         Number(projectId),
         current.id,
         current.isAdmin,
         current.isSuperUser,
+        t,
       );
-      const comments = await this.repository(TaonClientProjectCommentEntity).find({
+      const comments = await this.repository(
+        TaonClientProjectCommentEntity,
+      ).find({
         where: { projectId: Number(projectId), deletedAt: null },
         order: { createdAt: 'ASC' },
       });
@@ -456,30 +469,34 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     @Body() input: CommentInput,
   ): Taon.Response<TaonClientProjectCommentEntity> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       const project = await this.requireProject(
         Number(input.projectId),
         current.id,
         current.isAdmin,
+        current.isSuperUser,
+        t,
       );
       const body = input.body?.trim();
       if (!body)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-          message: 'Comment text is required.',
+          message: t.gettext('Comment text is required.'),
         });
 
       if (input.status) {
         if (!current.isAdmin)
           Taon.error({
             status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-            message: 'Only administrators can change project status.',
+            message: t.gettext(
+              'Only administrators can change project status.',
+            ),
           });
         if (!Object.values(TaonClientProjectStatus).includes(input.status))
           Taon.error({
             status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-            message: 'Invalid project status.',
+            message: t.gettext('Invalid project status.'),
           });
         const previousStatus = project.status;
         project.status = input.status;
@@ -546,7 +563,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     @Body() input: { body?: string },
   ): Taon.Response<TaonClientProjectCommentEntity> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       const comment = await this.repository(
         TaonClientProjectCommentEntity,
@@ -554,18 +571,18 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
       if (!comment || comment.deletedAt || comment.statusChange)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.NOT_FOUND),
-          message: 'Comment not found.',
+          message: t.gettext('Comment not found.'),
         });
       if (comment.authorId !== current.id)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'You can only edit your own comments.',
+          message: t.gettext('You can only edit your own comments.'),
         });
       const body = input.body?.trim();
       if (!body)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-          message: 'Comment text is required.',
+          message: t.gettext('Comment text is required.'),
         });
       comment.body = body;
       return this.repository(TaonClientProjectCommentEntity).save(
@@ -578,7 +595,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
   @DELETE()
   deleteComment(@Query('id') id: number): Taon.Response<boolean> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       const comment = await this.repository(
         TaonClientProjectCommentEntity,
@@ -586,12 +603,12 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
       if (!comment || comment.deletedAt || comment.statusChange)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.NOT_FOUND),
-          message: 'Comment not found.',
+          message: t.gettext('Comment not found.'),
         });
       if (comment.authorId !== current.id)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'You can only delete your own comments.',
+          message: t.gettext('You can only delete your own comments.'),
         });
       comment.deletedAt = new Date();
       await this.repository(TaonClientProjectCommentEntity).save(comment);
@@ -603,12 +620,12 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
   @GET()
   administrators(): Taon.Response<any[]> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       if (!current.isSuperUser)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'Only superusers can list administrators.',
+          message: t.gettext('Only superusers can list administrators.'),
         });
       const users = await this.repository(TaonSessionUserEntity).find({
         relations: { identities: true },
@@ -642,18 +659,19 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     @Query('projectId') projectId: number,
   ): Taon.Response<TaonClientProjectAdministratorEntity[]> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       await this.requireProject(
         Number(projectId),
         current.id,
         current.isAdmin,
         current.isSuperUser,
+        t,
       );
       if (!current.isSuperUser)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'Only superusers can view project assignments.',
+          message: t.gettext('Only superusers can view project assignments.'),
         });
       return this.repository(TaonClientProjectAdministratorEntity).find({
         where: { projectId: Number(projectId) },
@@ -668,18 +686,21 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     @Body() input: AssignmentInput,
   ): Taon.Response<TaonClientProjectAdministratorEntity[]> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       if (!current.isSuperUser)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'Only superusers can assign project administrators.',
+          message: t.gettext(
+            'Only superusers can assign project administrators.',
+          ),
         });
       await this.requireProject(
         Number(input.projectId),
         current.id,
         true,
         true,
+        t,
       );
       const repo = this.repository(TaonClientProjectAdministratorEntity);
       const projectId = Number(input.projectId);
@@ -723,13 +744,14 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     @Query('projectId') projectId: number,
   ): Taon.Response<TaonClientProjectActivityEntity[]> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       await this.requireProject(
         Number(projectId),
         current.id,
         current.isAdmin,
         current.isSuperUser,
+        t,
       );
       return this.repository(TaonClientProjectActivityEntity).find({
         where: { projectId: Number(projectId), userId: current.id },
@@ -744,13 +766,14 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     @Query('projectId') projectId: number,
   ): Taon.Response<TaonClientProjectStatusHistoryEntity[]> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       await this.requireProject(
         Number(projectId),
         current.id,
         current.isAdmin,
         current.isSuperUser,
+        t,
       );
       return this.repository(TaonClientProjectStatusHistoryEntity).find({
         where: { projectId: Number(projectId) },
@@ -766,7 +789,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
     @Query('pageSize') pageSize?: number,
   ): Taon.Response<TaonClientProjectActivityEntity[]> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       const size = Math.min(Math.max(Number(pageSize) || 20, 1), 100);
       const offset = (Math.max(Number(page) || 1, 1) - 1) * size;
@@ -815,7 +838,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
   @POST()
   markAllRead(): Taon.Response<boolean> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       await this.repository(TaonClientProjectActivityEntity).update(
         { userId: current.id },
@@ -829,7 +852,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
   @GET()
   unreadCount(): Taon.Response<number> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       const activityRepo = this.repository(TaonClientProjectActivityEntity);
       const activities = await activityRepo.find({
@@ -872,13 +895,14 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
   @POST()
   markUnread(@Query('projectId') projectId: number): Taon.Response<boolean> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       await this.requireProject(
         Number(projectId),
         current.id,
         current.isAdmin,
         current.isSuperUser,
+        t,
       );
       const repo = this.repository(TaonClientProjectActivityEntity);
       let activity = await repo.findOne({
@@ -905,13 +929,14 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
   @POST()
   markRead(@Query('projectId') projectId: number): Taon.Response<boolean> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       await this.requireProject(
         Number(projectId),
         current.id,
         current.isAdmin,
         current.isSuperUser,
+        t,
       );
       await this.repository(TaonClientProjectActivityEntity).update(
         { projectId: Number(projectId), userId: current.id },
@@ -948,8 +973,7 @@ export class TaonClientProjectsController extends TaonBaseCrudController<TaonCli
         const memberships = await this.repository(
           TaonSessionUserGroupEntity,
         ).find({ where: { groupId: adminGroup.id } });
-        for (const membership of memberships)
-          recipients.add(membership.userId);
+        for (const membership of memberships) recipients.add(membership.userId);
       }
     }
     recipients.delete(actorId);

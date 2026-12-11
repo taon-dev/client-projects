@@ -19,9 +19,13 @@ import {
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Translation } from '@taon-dev/i18n/src';
+import { Taon } from 'taon/src';
 
 import { TaonClientProjectsApiService } from '../taon-client-projects-api.service';
 //#endregion
+
+const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
 
 @Component({
   selector: 'taon-project-assignment-dialog',
@@ -40,6 +44,8 @@ import { TaonClientProjectsApiService } from '../taon-client-projects-api.servic
   providers: [TaonClientProjectsApiService],
 })
 export class TaonProjectAssignmentDialogComponent implements OnInit {
+  readonly t = t.for(this);
+
   private readonly projects = inject(TaonClientProjectsApiService);
 
   readonly administrators = signal<any[]>([]);

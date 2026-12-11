@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:4
+msgid "My projects"
+msgstr "Moje projekty"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:5
+msgid "Follow your projects from idea to completion"
+msgstr "Śledź projekty od pomysłu do ukończenia"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:9
+msgid "Add project request"
+msgstr "Dodaj zgłoszenie projektu"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:13
+msgid "Project filters"
+msgstr "Filtry projektów"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:15
+msgid "All projects"
+msgstr "Wszystkie projekty"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:18
+msgid "Active"
+msgstr "Aktywne"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:21
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:53
+msgid "Completed"
+msgstr "Zakończone"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:49
+msgid "New"
+msgstr "Nowe"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:50
+msgid "Review"
+msgstr "W trakcie przeglądu"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:51
+msgid "Accepted"
+msgstr "Zaakceptowane"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:52
+msgid "In progress"
+msgstr "W realizacji"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:64
+msgid "View project"
+msgstr "Wyświetl projekt"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:72
+msgid "No projects match this filter."
+msgstr "Brak projektów spełniających ten filtr."

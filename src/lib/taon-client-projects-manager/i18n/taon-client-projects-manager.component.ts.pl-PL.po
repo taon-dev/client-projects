@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.ts:108
+msgid "New"
+msgstr "Nowe"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.ts:109
+msgid "Under review"
+msgstr "W trakcie przeglądu"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.ts:110
+msgid "Accepted"
+msgstr "Zaakceptowane"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.ts:111
+msgid "In progress"
+msgstr "W realizacji"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.ts:112
+msgid "Completed"
+msgstr "Zakończone"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.ts:113
+msgid "Rejected"
+msgstr "Odrzucone"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.ts:114
+msgid "Cancelled"
+msgstr "Anulowane"

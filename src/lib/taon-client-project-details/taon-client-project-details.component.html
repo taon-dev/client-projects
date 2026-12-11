@@ -9,7 +9,7 @@
   } @else if (project(); as p) {
     <div class="project-header">
       <div class="min-w-0 flex-1">
-        <div class="project-label">Project details</div>
+        <div class="project-label">{{ t.gettext('Project details') }}</div>
 
         <h1 class="project-title">{{ p.name }}</h1>
 
@@ -17,7 +17,7 @@
           class="status-badge"
           [attr.data-status]="p.status">
           <span class="status-dot"></span>
-          {{ p.status }}
+          {{ statusLabel(p.status) }}
         </span>
       </div>
 
@@ -27,7 +27,7 @@
             mat-stroked-button
             [routerLink]="['/projects', p.id, 'edit']">
             <mat-icon>edit</mat-icon>
-            Edit
+            {{ t.gettext('Edit') }}
           </button>
         }
 
@@ -35,7 +35,7 @@
           mat-stroked-button
           (click)="markUnread()">
           <mat-icon>mark_email_unread</mat-icon>
-          Mark as unread
+          {{ t.gettext('Mark as unread') }}
         </button>
 
         @if (configuration?.showAdministratorActions && !p.archivedAt) {
@@ -44,7 +44,7 @@
             class="archive-button"
             (click)="archive()">
             <mat-icon>archive</mat-icon>
-            Archive
+            {{ t.gettext('Archive') }}
           </button>
         }
       </div>
@@ -56,7 +56,7 @@
           <section class="project-section">
             <h2 class="section-title">
               <mat-icon>description</mat-icon>
-              Description
+              {{ t.gettext('Description') }}
             </h2>
 
             <div class="project-description bg-white p-8">
@@ -67,7 +67,7 @@
           <section class="project-section">
             <h2 class="section-title">
               <mat-icon>forum</mat-icon>
-              Comments
+              {{ t.gettext('Comments') }}
 
               <span class="count-badge">
                 {{ comments().length }}
@@ -94,24 +94,24 @@
               } @empty {
                 <div class="empty-state">
                   <mat-icon>chat_bubble_outline</mat-icon>
-                  <span>No comments yet.</span>
+                  <span>{{ t.gettext('No comments yet.') }}</span>
                 </div>
               }
             </div>
 
             <div class="comment-editor">
-              <h3 class="mb-4 font-semibold">Add a comment</h3>
+              <h3 class="mb-4 font-semibold">{{ t.gettext('Add a comment') }}</h3>
 
               @if (configuration?.showStatusChange) {
                 <mat-form-field
                   appearance="outline"
                   class="w-full">
-                  <mat-label>Change status</mat-label>
+                  <mat-label>{{ t.gettext('Change status') }}</mat-label>
 
                   <mat-select [(ngModel)]="statusChange">
                     @for (status of statusOptions; track status) {
                       <mat-option [value]="status">
-                        {{ status }}
+                        {{ statusLabel(status) }}
                       </mat-option>
                     }
                   </mat-select>
@@ -121,12 +121,12 @@
               <mat-form-field
                 appearance="outline"
                 class="w-full">
-                <mat-label>Comment</mat-label>
+                <mat-label>{{ t.gettext('Comment') }}</mat-label>
 
                 <textarea
                   matInput
                   [(ngModel)]="commentDraft"
-                  placeholder="Write your comment..."
+                  [placeholder]="t.gettext('Write your comment...')"
                   rows="4">
                 </textarea>
               </mat-form-field>
@@ -136,7 +136,7 @@
                   mat-flat-button
                   (click)="sendComment()">
                   <mat-icon>send</mat-icon>
-                  Add comment
+                  {{ t.gettext('Add comment') }}
                 </button>
               </div>
             </div>
@@ -151,7 +151,7 @@
               <mat-panel-title>
                 <div class="flex items-center gap-2">
                   <mat-icon>attach_file</mat-icon>
-                  <span>Attachments</span>
+                  <span>{{ t.gettext('Attachments') }}</span>
 
                   <span class="count-badge">
                     {{ attachments().length }}
@@ -176,7 +176,7 @@
                       </div>
 
                       <div class="text-xs opacity-60">
-                        {{ attachment.sizeBytes || 0 }} bytes
+                        {{ t.gettext('[[ size ]] bytes', { size: attachment.sizeBytes || 0 }) }}
                       </div>
                     </div>
                   </div>
@@ -189,7 +189,7 @@
                         attachment.storageKey
                       ">
                       <mat-icon>download</mat-icon>
-                      Download
+                      {{ t.gettext('Download') }}
                     </a>
 
                     @if (!p.acceptedAt) {
@@ -199,7 +199,7 @@
                         class="danger-button"
                         (click)="removeAttachment(attachment)">
                         <mat-icon>delete_outline</mat-icon>
-                        Remove
+                        {{ t.gettext('Remove') }}
                       </button>
                     }
                   </div>
@@ -207,17 +207,17 @@
               } @empty {
                 <div class="empty-state">
                   <mat-icon>folder_open</mat-icon>
-                  <span>No attachments.</span>
+                  <span>{{ t.gettext('No attachments.') }}</span>
                 </div>
               }
 
               <label class="upload-area">
                 <mat-icon>cloud_upload</mat-icon>
 
-                <span class="font-semibold"> Upload attachments </span>
+                <span class="font-semibold">{{ t.gettext('Upload attachments') }}</span>
 
                 <span class="text-xs opacity-60">
-                  Select one or multiple files
+                  {{ t.gettext('Select one or multiple files') }}
                 </span>
 
                 <input
@@ -236,7 +236,7 @@
               <mat-panel-title>
                 <div class="flex items-center gap-2">
                   <mat-icon>history</mat-icon>
-                  <span>Status history</span>
+                  <span>{{ t.gettext('Status history') }}</span>
 
                   <span class="count-badge">
                     {{ statusHistory().length }}
@@ -252,7 +252,7 @@
 
                   <div class="flex flex-col gap-1">
                     <span class="text-xs opacity-60">
-                      {{ history.previousStatus }}
+                      {{ statusLabel(history.previousStatus) }}
                     </span>
 
                     <div class="flex items-center gap-2">
@@ -261,7 +261,7 @@
                       </mat-icon>
 
                       <span class="font-semibold">
-                        {{ history.newStatus }}
+                        {{ statusLabel(history.newStatus) }}
                       </span>
                     </div>
                   </div>
@@ -269,7 +269,7 @@
               } @empty {
                 <div class="empty-state">
                   <mat-icon>history</mat-icon>
-                  <span>No status changes.</span>
+                  <span>{{ t.gettext('No status changes.') }}</span>
                 </div>
               }
             </div>

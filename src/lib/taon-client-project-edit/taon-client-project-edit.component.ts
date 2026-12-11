@@ -14,10 +14,14 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Translation } from '@taon-dev/i18n/src';
+import { Taon } from 'taon/src';
 
 import { TaonClientProjectsApiService } from '../taon-client-projects-api.service';
 import type { TaonClientProjectsEntity } from '../taon-client-projects.entity';
 //#endregion
+
+const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
 
 @Component({
   selector: 'taon-client-project-edit',
@@ -34,6 +38,8 @@ import type { TaonClientProjectsEntity } from '../taon-client-projects.entity';
   providers: [TaonClientProjectsApiService],
 })
 export class TaonClientProjectEditComponent implements OnInit {
+  readonly t = t.for(this);
+
   private readonly route = inject(ActivatedRoute);
 
   private readonly router = inject(Router);

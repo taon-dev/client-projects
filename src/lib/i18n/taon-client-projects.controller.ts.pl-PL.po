@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-client-projects.controller.ts:154
+msgid "Project not found."
+msgstr "Nie znaleziono projektu."
+
+#: src/lib/taon-client-projects.controller.ts:160
+#: src/lib/taon-client-projects.controller.ts:175
+msgid "Project access denied."
+msgstr "Brak dostępu do projektu."
+
+#: src/lib/taon-client-projects.controller.ts:270
+msgid "Project name and description are required."
+msgstr "Nazwa i opis projektu są wymagane."
+
+#: src/lib/taon-client-projects.controller.ts:276
+#: src/lib/taon-client-projects.controller.ts:351
+msgid "Budget cannot be negative."
+msgstr "Budżet nie może być ujemny."
+
+#: src/lib/taon-client-projects.controller.ts:322
+msgid "Project information is read-only after acceptance."
+msgstr "Informacje o projekcie są tylko do odczytu po jego zaakceptowaniu."
+
+#: src/lib/taon-client-projects.controller.ts:331
+msgid "Project name is required."
+msgstr "Nazwa projektu jest wymagana."
+
+#: src/lib/taon-client-projects.controller.ts:339
+msgid "Description must contain at least 10 characters."
+msgstr "Opis musi zawierać co najmniej 10 znaków."
+
+#: src/lib/taon-client-projects.controller.ts:372
+msgid "Only administrators can archive projects."
+msgstr "Tylko administratorzy mogą archiwizować projekty."
+
+#: src/lib/taon-client-projects.controller.ts:406
+msgid "Only administrators can restore projects."
+msgstr "Tylko administratorzy mogą przywracać projekty."
+
+#: src/lib/taon-client-projects.controller.ts:485
+#: src/lib/taon-client-projects.controller.ts:585
+msgid "Comment text is required."
+msgstr "Treść komentarza jest wymagana."
+
+#: src/lib/taon-client-projects.controller.ts:492
+msgid "Only administrators can change project status."
+msgstr "Tylko administratorzy mogą zmieniać status projektu."
+
+#: src/lib/taon-client-projects.controller.ts:499
+msgid "Invalid project status."
+msgstr "Nieprawidłowy status projektu."
+
+#: src/lib/taon-client-projects.controller.ts:574
+#: src/lib/taon-client-projects.controller.ts:606
+msgid "Comment not found."
+msgstr "Nie znaleziono komentarza."
+
+#: src/lib/taon-client-projects.controller.ts:579
+msgid "You can only edit your own comments."
+msgstr "Możesz edytować tylko własne komentarze."
+
+#: src/lib/taon-client-projects.controller.ts:611
+msgid "You can only delete your own comments."
+msgstr "Możesz usuwać tylko własne komentarze."
+
+#: src/lib/taon-client-projects.controller.ts:628
+msgid "Only superusers can list administrators."
+msgstr "Tylko użytkownicy z rolą superużytkownika mogą wyświetlać administratorów."
+
+#: src/lib/taon-client-projects.controller.ts:674
+msgid "Only superusers can view project assignments."
+msgstr "Tylko użytkownicy z rolą superużytkownika mogą wyświetlać przypisania do projektu."
+
+#: src/lib/taon-client-projects.controller.ts:694
+msgid "Only superusers can assign project administrators."
+msgstr "Tylko użytkownicy z rolą superużytkownika mogą przypisywać administratorów projektu."

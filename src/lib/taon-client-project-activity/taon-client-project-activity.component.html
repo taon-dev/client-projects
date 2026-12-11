@@ -1,20 +1,20 @@
 <mat-card class="activity-shell">
   <header class="activity-heading">
     <div>
-      <h1>Activity</h1>
-      <p>Recent updates across your projects and conversations</p>
+      <h1>{{ t.gettext('Activity') }}</h1>
+      <p>{{ t.gettext('Recent updates across your projects and conversations') }}</p>
     </div>
     <button mat-stroked-button type="button" (click)="markAllRead()">
       <mat-icon>done_all</mat-icon>
-      Mark all as read
+      {{ t.gettext('Mark all as read') }}
     </button>
   </header>
 
-  <nav class="activity-filters" aria-label="Activity filters">
-    <button type="button" [class.selected]="filter === 'all'" (click)="filter = 'all'">All activity</button>
-    <button type="button" [class.selected]="filter === 'unread'" (click)="filter = 'unread'">Unread · {{ unread() }}</button>
-    <button type="button" [class.selected]="filter === 'projects'" (click)="filter = 'projects'">Projects</button>
-    <button type="button" [class.selected]="filter === 'messages'" (click)="filter = 'messages'">Messages</button>
+  <nav class="activity-filters" [attr.aria-label]="t.gettext('Activity filters')">
+    <button type="button" [class.selected]="filter === 'all'" (click)="filter = 'all'">{{ t.gettext('All activity') }}</button>
+    <button type="button" [class.selected]="filter === 'unread'" (click)="filter = 'unread'">{{ t.gettext('Unread') }} · {{ unread() }}</button>
+    <button type="button" [class.selected]="filter === 'projects'" (click)="filter = 'projects'">{{ t.gettext('Projects') }}</button>
+    <button type="button" [class.selected]="filter === 'messages'" (click)="filter = 'messages'">{{ t.gettext('Messages') }}</button>
   </nav>
 
   <div class="timeline">
@@ -25,12 +25,12 @@
             <mat-icon>{{ activity.activityType === 'comment' ? 'chat_bubble' : activity.activityType === 'assignment' ? 'person_add' : activity.activityType === 'status-change' ? 'sync' : activity.activityType === 'message' ? 'mail' : 'notifications' }}</mat-icon>
           </span>
           <div class="activity-copy">
-            <strong>{{ activity.actorName || 'User' }} {{ activity.activityType === 'comment' ? 'added a comment' : activity.activityType === 'assignment' ? 'changed an assignment' : activity.activityType === 'status-change' ? 'changed the project status' : activity.activityType === 'created' ? 'submitted a new project request' : activity.activityType === 'archived' ? 'archived the project' : activity.activityType === 'restored' ? 'restored the project' : 'sent a new message' }}</strong>
-            <span>{{ activity.projectName || 'Project #' + activity.projectId }}</span>
+            <strong>{{ activityMessage(activity) }}</strong>
+            <span>{{ activity.projectName || t.gettext('Project #[[ projectId ]]', { projectId: activity.projectId }) }}</span>
             <small>{{ activity.createdAt | date:'short' }}</small>
           </div>
           @if (!activity.isRead) {
-            <span class="unread-dot" aria-label="Unread"></span>
+            <span class="unread-dot" [attr.aria-label]="t.gettext('Unread')"></span>
           }
           <mat-icon class="row-arrow">chevron_right</mat-icon>
         </a>
@@ -38,17 +38,17 @@
     } @empty {
       <div class="empty-state">
         <mat-icon>notifications_none</mat-icon>
-        <span>No activity yet.</span>
+        <span>{{ t.gettext('No activity yet.') }}</span>
       </div>
     }
   </div>
 
   <div class="pagination">
-    <button mat-icon-button type="button" [disabled]="page === 1" matTooltip="Previous page" (click)="previousPage()">
+    <button mat-icon-button type="button" [disabled]="page === 1" [matTooltip]="t.gettext('Previous page')" (click)="previousPage()">
       <mat-icon>chevron_left</mat-icon>
     </button>
     <strong>{{ page }}</strong>
-    <button mat-icon-button type="button" matTooltip="Next page" (click)="nextPage()">
+    <button mat-icon-button type="button" [matTooltip]="t.gettext('Next page')" (click)="nextPage()">
       <mat-icon>chevron_right</mat-icon>
     </button>
   </div>

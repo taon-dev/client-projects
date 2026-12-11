@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.ts:96
+msgid "New"
+msgstr "Nowe"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.ts:97
+msgid "Under review"
+msgstr "W trakcie przeglądu"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.ts:98
+msgid "Accepted"
+msgstr "Zaakceptowane"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.ts:99
+msgid "In progress"
+msgstr "W realizacji"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.ts:100
+msgid "Completed"
+msgstr "Zakończone"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.ts:101
+msgid "Rejected"
+msgstr "Odrzucone"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.ts:102
+msgid "Cancelled"
+msgstr "Anulowane"

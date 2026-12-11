@@ -4,6 +4,50 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: src/lib/taon-client-projects-api.service.ts:35
+msgid "Unable to load projects."
+msgstr "Unable to load projects."
+
+#: src/lib/taon-client-projects-api.service.ts:48
+msgid "Unable to load project."
+msgstr "Unable to load project."
+
+#: src/lib/taon-client-projects-api.service.ts:61
+msgid "Unable to create project."
+msgstr "Unable to create project."
+
+#: src/lib/taon-client-projects-api.service.ts:71
+msgid "Unable to update project."
+msgstr "Unable to update project."
+
+#: src/lib/taon-client-projects-api.service.ts:78
+msgid "Unable to archive project."
+msgstr "Unable to archive project."
+
+#: src/lib/taon-client-projects-api.service.ts:85
+msgid "Unable to restore project."
+msgstr "Unable to restore project."
+
+#: src/lib/taon-client-projects-api.service.ts:98
+msgid "Unable to load comments."
+msgstr "Unable to load comments."
+
+#: src/lib/taon-client-projects-api.service.ts:110
+msgid "Unable to add comment."
+msgstr "Unable to add comment."
+
+#: src/lib/taon-client-projects-api.service.ts:120
+msgid "Unable to edit comment."
+msgstr "Unable to edit comment."
+
+#: src/lib/taon-client-projects-api.service.ts:127
+msgid "Unable to delete comment."
+msgstr "Unable to delete comment."
+
 #: src/lib/taon-client-projects-api.service.ts:154
 msgid "Unable to upload attachment."
-msgstr ""
+msgstr "Unable to upload attachment."
+
+#: src/lib/taon-client-projects-api.service.ts:185
+msgid "Unable to update project assignments."
+msgstr "Unable to update project assignments."

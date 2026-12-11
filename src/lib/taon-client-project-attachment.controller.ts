@@ -25,6 +25,7 @@ import { UtilsJwt } from 'tnp-core/src';
 import { TaonClientProjectAdministratorEntity } from './taon-client-project-administrator.entity';
 import { TaonClientProjectAttachmentEntity } from './taon-client-project-attachment.entity';
 import { TaonClientProjectsEntity } from './taon-client-projects.entity';
+import { Translation } from '@taon-dev/i18n/src';
 //#endregion
 
 interface AttachmentQuery {
@@ -50,10 +51,13 @@ export class TaonClientProjectAttachmentController extends TaonBaseStorageContro
   private readonly sessionProvider = this.inject(TaonSessionProvider);
 
   private repo<T>(entity: new () => T) {
+    //#region @websqlFunc
     return this.ctx.connection.manager.getRepository(entity as any);
+    //#endregion
   }
 
   private async current(req: any) {
+    //#region @websqlFunc
     await this.session.throwIfNotAuthenticated({ req });
     const context = await this.auth.getContext(req.userId, req.sessionId);
     return {
@@ -64,9 +68,11 @@ export class TaonClientProjectAttachmentController extends TaonBaseStorageContro
         !!context?.hasAccess?.toManageCms ||
         !!context?.hasAccess?.toManageUsers,
     };
+    //#endregion
   }
 
-  private async requireProject(projectId: number, req: any) {
+  private async requireProject(projectId: number, req: any, t: Translation) {
+    //#region @websqlFunc
     const current = await this.current(req);
     const project = await this.repo(TaonClientProjectsEntity).findOne({
       where: { id: projectId },
@@ -74,12 +80,12 @@ export class TaonClientProjectAttachmentController extends TaonBaseStorageContro
     if (!project)
       Taon.error({
         status: getStatusCode(HttpStatusEnum.NOT_FOUND),
-        message: 'Project not found.',
+        message: t.gettext('Project not found.'),
       });
     if (!current.isAdmin && project.clientId !== current.id) {
       Taon.error({
         status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-        message: 'Project access denied.',
+        message: t.gettext('Project access denied.'),
       });
     }
     if (
@@ -96,20 +102,23 @@ export class TaonClientProjectAttachmentController extends TaonBaseStorageContro
       ) {
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'Project access denied.',
+          message: t.gettext('Project access denied.'),
         });
       }
     }
     return { project, current };
+    //#endregion
   }
 
   protected async beforeEachRequest({
     req,
+    t,
     methodConfig,
   }: Models.TaonCtrlBeforeEachRequestParams<TaonClientProjectAttachmentController>): Promise<void> {
+    //#region @websqlFunc
     const projectId = Number(req.query?.projectId);
     if (projectId > 0) {
-      await this.requireProject(projectId, req);
+      await this.requireProject(projectId, req, t);
       return;
     }
     const key = typeof req.query?.key === 'string' ? req.query.key : '';
@@ -120,10 +129,11 @@ export class TaonClientProjectAttachmentController extends TaonBaseStorageContro
       if (!attachment)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.NOT_FOUND),
-          message: 'Attachment not found.',
+          message: t.gettext('Attachment not found.'),
         });
-      await this.requireProject(attachment.projectId, req);
+      await this.requireProject(attachment.projectId, req, t);
     }
+    //#endregion
   }
 
   protected async handleUploadFiles(
@@ -131,23 +141,27 @@ export class TaonClientProjectAttachmentController extends TaonBaseStorageContro
     queryParams?: AttachmentQuery,
     req?: ExpressRequest,
     res?: ExpressResponse,
+    t?: Translation,
   ): Promise<TaonStorageObject[]> {
+    //#region @websqlFunc
     if (!req)
       Taon.error({
         status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-        message: 'Upload request context is required.',
+        message: t.gettext('Upload request context is required.'),
       });
     if (files.length !== 1)
       Taon.error({
         status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-        message: 'Upload exactly one file.',
+        message: t.gettext('Upload exactly one file.'),
       });
     const projectId = Number(queryParams?.projectId);
-    const { project, current } = await this.requireProject(projectId, req);
+    const { project, current } = await this.requireProject(projectId, req, t);
     if (project.acceptedAt && !current.isAdmin)
       Taon.error({
         status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-        message: 'Original project attachments are read-only after acceptance.',
+        message: t.gettext(
+          'Original project attachments are read-only after acceptance.',
+        ),
       });
 
     const file = files[0];
@@ -180,35 +194,40 @@ export class TaonClientProjectAttachmentController extends TaonBaseStorageContro
         }),
       })),
     );
+    //#endregion
   }
 
   @GET()
   listAttachments(
     @Query('projectId') projectId: number,
   ): Taon.Response<TaonClientProjectAttachmentEntity[]> {
-    return async req => {
-      await this.requireProject(Number(projectId), req);
+    //#region @websqlFunc
+    return async (req, res, { t }) => {
+      await this.requireProject(Number(projectId), req, t);
       return this.repo(TaonClientProjectAttachmentEntity).find({
         where: { projectId: Number(projectId), deletedAt: null },
         order: { createdAt: 'ASC' },
       }) as any;
     };
+    //#endregion
   }
 
   @DELETE()
   removeAttachment(@Query('key') key: string): Taon.Response<boolean> {
-    return async req => {
+    //#region @websqlFunc
+    return async (req, res, { t }) => {
       const attachment = await this.repo(
         TaonClientProjectAttachmentEntity,
       ).findOne({ where: { storageKey: key, deletedAt: null } });
       if (!attachment)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.NOT_FOUND),
-          message: 'Attachment not found.',
+          message: t.gettext('Attachment not found.'),
         });
       const { project, current } = await this.requireProject(
         attachment.projectId,
         req,
+        t,
       );
       if (project.acceptedAt && !current.isAdmin)
         Taon.error({
@@ -222,12 +241,18 @@ export class TaonClientProjectAttachmentController extends TaonBaseStorageContro
         await Taon.getResponseValue(this.delete(key));
       return true;
     };
+    //#endregion
   }
 
-  afterFileUploadHook(): void {}
+  afterFileUploadHook(): void {
+    //#region @websqlFunc
+    //#endregion
+  }
 
   async isPublicStorageKey(): Promise<boolean> {
+    //#region @websqlFunc
     return false;
+    //#endregion
   }
 
   buildStorageDownloadUrl(options: {
@@ -237,18 +262,21 @@ export class TaonClientProjectAttachmentController extends TaonBaseStorageContro
     token?: string;
     download?: boolean;
   }): string {
+    //#region @websqlFunc
     const url = new URL(this.getThisControllerMethodFullUrl('download'));
     url.search = '';
     url.searchParams.set('key', options.key);
     if (options.download) url.searchParams.set('download', 'true');
     if (options.token) url.searchParams.set('token', options.token);
     return `${this.ctx.frontendHostUri.origin}${url.pathname}${url.search}`;
+    //#endregion
   }
 
   async createStorageDownloadToken(options: {
     key: string;
     expiresAt: number;
   }): Promise<string> {
+    //#region @websqlFunc
     const expiresInSeconds = Math.floor(
       (options.expiresAt - Date.now()) / 1000,
     );
@@ -261,5 +289,6 @@ export class TaonClientProjectAttachmentController extends TaonBaseStorageContro
       this.sessionProvider.cookies.ACCESS_TOKEN_SECRET,
       { expiresIn: expiresInSeconds },
     );
+    //#endregion
   }
 }

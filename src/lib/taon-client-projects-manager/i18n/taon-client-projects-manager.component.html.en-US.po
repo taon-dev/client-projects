@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:4
+msgid "My projects"
+msgstr "My projects"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:5
+msgid "Follow your projects from idea to completion"
+msgstr "Follow your projects from idea to completion"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:9
+msgid "Add project request"
+msgstr "Add project request"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:13
+msgid "Project filters"
+msgstr "Project filters"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:15
+msgid "All projects"
+msgstr "All projects"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:18
+msgid "Active"
+msgstr "Active"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:21
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:53
+msgid "Completed"
+msgstr "Completed"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:49
+msgid "New"
+msgstr "New"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:50
+msgid "Review"
+msgstr "Review"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:51
+msgid "Accepted"
+msgstr "Accepted"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:52
+msgid "In progress"
+msgstr "In progress"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:64
+msgid "View project"
+msgstr "View project"
+
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:72
+msgid "No projects match this filter."
+msgstr "No projects match this filter."

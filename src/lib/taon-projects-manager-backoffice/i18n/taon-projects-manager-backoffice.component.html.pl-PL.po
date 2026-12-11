@@ -1,0 +1,132 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:4
+msgid "Projects Admin"
+msgstr "Administracja projektami"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:5
+msgid "Manage client requests and assigned projects"
+msgstr "Zarządzaj zgłoszeniami klientów i przypisanymi projektami"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:9
+msgid "Refresh"
+msgstr "Odśwież"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:17
+msgid "Archived projects"
+msgstr "Zarchiwizowane projekty"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:17
+msgid "Active projects"
+msgstr "Aktywne projekty"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:22
+msgid "New requests"
+msgstr "Nowe zgłoszenia"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:27
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:49
+msgid "In progress"
+msgstr "W realizacji"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:32
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:50
+msgid "Completed"
+msgstr "Zakończone"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:40
+msgid "Search projects..."
+msgstr "Szukaj projektów..."
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:43
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:72
+msgid "Status"
+msgstr "Status"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:45
+msgid "All statuses"
+msgstr "Wszystkie statusy"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:46
+msgid "New"
+msgstr "Nowe"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:47
+msgid "Under review"
+msgstr "W trakcie przeglądu"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:48
+msgid "Accepted"
+msgstr "Zaakceptowane"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:51
+msgid "Rejected"
+msgstr "Odrzucone"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:52
+msgid "Cancelled"
+msgstr "Anulowane"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:56
+msgid "View"
+msgstr "Podgląd"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:58
+msgid "Active"
+msgstr "Aktywne"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:59
+msgid "Archived"
+msgstr "Zarchiwizowane"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:71
+msgid "Project / Client"
+msgstr "Projekt / Klient"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:73
+msgid "Assigned to"
+msgstr "Przypisano do"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:74
+msgid "Actions"
+msgstr "Działania"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:83
+msgid "Client #[[ clientId ]]"
+msgstr "Klient #[[ clientId ]]"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:85
+msgid "Restricted project · [[ count ]] administrators assigned"
+msgstr "Projekt z ograniczonym dostępem · przypisano administratorów: [[ count ]]"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:96
+msgid "Assignment required"
+msgstr "Wymagane przypisanie"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:96
+msgid "Unassigned"
+msgstr "Nieprzypisany"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:99
+msgid "Preview project"
+msgstr "Podgląd projektu"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:103
+msgid "Assign administrators"
+msgstr "Przypisz administratorów"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:108
+msgid "Restore project"
+msgstr "Przywróć projekt"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:112
+msgid "Archive project"
+msgstr "Archiwizuj projekt"
+
+#: src/lib/taon-projects-manager-backoffice/taon-projects-manager-backoffice.component.html:122
+msgid "No projects found."
+msgstr "Nie znaleziono projektów."
