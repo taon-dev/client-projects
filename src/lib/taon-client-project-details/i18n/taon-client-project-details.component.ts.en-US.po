@@ -4,30 +4,30 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:167
+#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:206
 msgid "New"
 msgstr "New"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:168
+#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:207
 msgid "Under review"
 msgstr "Under review"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:169
+#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:208
 msgid "Accepted"
 msgstr "Accepted"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:170
+#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:209
 msgid "In progress"
 msgstr "In progress"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:171
+#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:210
 msgid "Completed"
 msgstr "Completed"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:172
+#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:211
 msgid "Rejected"
 msgstr "Rejected"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:173
+#: src/lib/taon-client-project-details/taon-client-project-details.component.ts:212
 msgid "Cancelled"
 msgstr "Cancelled"

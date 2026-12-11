@@ -16,6 +16,7 @@ import {
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -24,6 +25,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Translation } from '@taon-dev/i18n/src';
+import { TaonAttachmentPreviewDialogComponent } from '@taon-dev/messenger/src';
 import { forkJoin, switchMap } from 'rxjs';
 import { Taon } from 'taon/src';
 
@@ -47,6 +49,7 @@ export interface TaonClientProjectDetailsConfiguration {
   imports: [
     MatCardModule,
     MatButtonModule,
+    MatDialogModule,
     MatIconModule,
     RouterLink,
     MatProgressSpinnerModule,
@@ -72,6 +75,8 @@ export class TaonClientProjectDetailsComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
 
   private readonly api = inject(TaonClientProjectsApiService);
+
+  private readonly dialog = inject(MatDialog);
 
   readonly project = signal<TaonClientProjectsEntity | null>(null);
 
@@ -142,6 +147,25 @@ export class TaonClientProjectDetailsComponent implements OnInit {
     if (project) this.attachments.set(await this.api.attachments(project.id));
   }
 
+  async previewAttachment(
+    attachment: Pick<
+      TaonClientProjectAttachmentEntity,
+      'storageKey' | 'fileName' | 'mimeType' | 'sizeBytes'
+    >,
+  ): Promise<void> {
+    const url = await this.api.attachmentDownloadUrl(attachment.storageKey);
+    this.dialog.open(TaonAttachmentPreviewDialogComponent, {
+      width: 'min(920px, 94vw)',
+      data: {
+        fileName: attachment.fileName,
+        mimeType: attachment.mimeType,
+        sizeBytes: attachment.sizeBytes,
+        downloadUrl: `${url}&download=true`,
+        previewUrl: url,
+      },
+    });
+  }
+
   async downloadAttachment(
     attachment: Pick<
       TaonClientProjectAttachmentEntity,
@@ -149,7 +173,9 @@ export class TaonClientProjectDetailsComponent implements OnInit {
     >,
   ): Promise<void> {
     try {
-      const url = await this.api.attachmentDownloadUrl(attachment.storageKey) + `&download=true`;
+      const url =
+        (await this.api.attachmentDownloadUrl(attachment.storageKey)) +
+        `&download=true`;
 
       const response = await fetch(url);
 

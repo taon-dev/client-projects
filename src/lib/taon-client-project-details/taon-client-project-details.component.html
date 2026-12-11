@@ -191,6 +191,14 @@
                     <button
                       mat-button
                       type="button"
+                      (click)="previewAttachment(attachment)">
+                      <mat-icon>visibility</mat-icon>
+                      {{ t.gettext('Preview') }}
+                    </button>
+
+                    <button
+                      mat-button
+                      type="button"
                       (click)="downloadAttachment(attachment)">
                       <mat-icon>download</mat-icon>
                       {{ t.gettext('Download') }}

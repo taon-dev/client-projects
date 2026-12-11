@@ -62,30 +62,34 @@ msgid "[[ size ]] bytes"
 msgstr "[[ size ]] bajtów"
 
 #: src/lib/taon-client-project-details/taon-client-project-details.component.html:196
+msgid "Preview"
+msgstr "Podgląd"
+
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:204
 msgid "Download"
 msgstr "Pobierz"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:206
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:214
 msgid "Remove"
 msgstr "Usuń"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:214
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:222
 msgid "No attachments."
 msgstr "Brak załączników."
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:221
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:222
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:229
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:230
 msgid "Upload attachments"
 msgstr "Prześlij załączniki"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:226
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:234
 msgid "Select one or multiple files"
 msgstr "Wybierz jeden lub wiele plików"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:245
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:253
 msgid "Status history"
 msgstr "Historia statusów"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:278
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:286
 msgid "No status changes."
 msgstr "Brak zmian statusu."

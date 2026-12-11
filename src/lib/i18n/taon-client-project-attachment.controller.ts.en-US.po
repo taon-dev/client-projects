@@ -13,19 +13,19 @@ msgstr "Project not found."
 msgid "Project access denied."
 msgstr "Project access denied."
 
-#: src/lib/taon-client-project-attachment.controller.ts:133
-#: src/lib/taon-client-project-attachment.controller.ts:226
+#: src/lib/taon-client-project-attachment.controller.ts:158
+#: src/lib/taon-client-project-attachment.controller.ts:251
 msgid "Attachment not found."
 msgstr "Attachment not found."
 
-#: src/lib/taon-client-project-attachment.controller.ts:151
+#: src/lib/taon-client-project-attachment.controller.ts:176
 msgid "Upload request context is required."
 msgstr "Upload request context is required."
 
-#: src/lib/taon-client-project-attachment.controller.ts:156
+#: src/lib/taon-client-project-attachment.controller.ts:181
 msgid "Upload exactly one file."
 msgstr "Upload exactly one file."
 
-#: src/lib/taon-client-project-attachment.controller.ts:163
+#: src/lib/taon-client-project-attachment.controller.ts:188
 msgid "Original project attachments are read-only after acceptance."
 msgstr "Original project attachments are read-only after acceptance."
