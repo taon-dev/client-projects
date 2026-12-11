@@ -54,10 +54,22 @@
   padding: 8px;
 }
 
-.stat-icon.blue { color: #2563eb; background: #eaf1ff; }
-.stat-icon.pink { color: #be1d70; background: #fde8f3; }
-.stat-icon.amber { color: #c26a14; background: #fff1df; }
-.stat-icon.green { color: #16815a; background: #dcf7e9; }
+.stat-icon.blue {
+  color: #2563eb;
+  background: #eaf1ff;
+}
+.stat-icon.pink {
+  color: #be1d70;
+  background: #fde8f3;
+}
+.stat-icon.amber {
+  color: #c26a14;
+  background: #fff1df;
+}
+.stat-icon.green {
+  color: #16815a;
+  background: #dcf7e9;
+}
 
 .stat-card strong {
   font-size: 1.45rem;
@@ -88,7 +100,10 @@
 
 .project-row {
   display: grid;
-  grid-template-columns: minmax(220px, 1.7fr) minmax(120px, 0.8fr) minmax(140px, 0.8fr) 150px;
+  grid-template-columns: minmax(220px, 1.7fr) minmax(120px, 0.8fr) minmax(
+      140px,
+      0.8fr
+    ) 150px;
   align-items: center;
   gap: 12px;
   min-height: 68px;
@@ -141,13 +156,31 @@
   text-transform: capitalize;
 }
 
-.status-badge[data-status='new'] { color: #1557d0; background: #e7efff; }
-.status-badge[data-status='under-review'] { color: #9a6500; background: #fff2d6; }
-.status-badge[data-status='accepted'] { color: #5d3db4; background: #eee9ff; }
-.status-badge[data-status='in-progress'] { color: #814aa7; background: #f3e9fb; }
-.status-badge[data-status='completed'] { color: #13704d; background: #daf4e7; }
+.status-badge[data-status='new'] {
+  color: #1557d0;
+  background: #e7efff;
+}
+.status-badge[data-status='under-review'] {
+  color: #9a6500;
+  background: #fff2d6;
+}
+.status-badge[data-status='accepted'] {
+  color: #5d3db4;
+  background: #eee9ff;
+}
+.status-badge[data-status='in-progress'] {
+  color: #814aa7;
+  background: #f3e9fb;
+}
+.status-badge[data-status='completed'] {
+  color: #13704d;
+  background: #daf4e7;
+}
 .status-badge[data-status='rejected'],
-.status-badge[data-status='cancelled'] { color: #a12a3a; background: #fde8ea; }
+.status-badge[data-status='cancelled'] {
+  color: #a12a3a;
+  background: #fde8ea;
+}
 
 .row-actions {
   display: flex;

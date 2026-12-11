@@ -4,63 +4,113 @@
       <h1>{{ t.gettext('My projects') }}</h1>
       <p>{{ t.gettext('Follow your projects from idea to completion') }}</p>
     </div>
-    <button mat-flat-button type="button" routerLink="/projects/new">
+    <button
+      mat-flat-button
+      type="button"
+      routerLink="/projects/new">
       <mat-icon>add</mat-icon>
       {{ t.gettext('Add project request') }}
     </button>
   </header>
 
-  <nav class="project-filters" [attr.aria-label]="t.gettext('Project filters')">
-    <button type="button" [class.selected]="filter === 'all'" (click)="filter = 'all'">
+  <nav
+    class="project-filters"
+    [attr.aria-label]="t.gettext('Project filters')">
+    <button
+      type="button"
+      [class.selected]="filter === 'all'"
+      (click)="filter = 'all'">
       {{ t.gettext('All projects') }} · {{ countFilter('all') }}
     </button>
-    <button type="button" [class.selected]="filter === 'active'" (click)="filter = 'active'">
+    <button
+      type="button"
+      [class.selected]="filter === 'active'"
+      (click)="filter = 'active'">
       {{ t.gettext('Active') }} · {{ countFilter('active') }}
     </button>
-    <button type="button" [class.selected]="filter === 'completed'" (click)="filter = 'completed'">
+    <button
+      type="button"
+      [class.selected]="filter === 'completed'"
+      (click)="filter = 'completed'">
       {{ t.gettext('Completed') }} · {{ countFilter('completed') }}
     </button>
   </nav>
 
   @if (loading()) {
     <div class="loading-state">
-      <mat-progress-spinner diameter="36" mode="indeterminate"></mat-progress-spinner>
+      <mat-progress-spinner
+        diameter="36"
+        mode="indeterminate"></mat-progress-spinner>
     </div>
   } @else {
     <div class="project-card-list">
       @for (project of filteredProjects(); track project.id) {
         <article class="project-card">
           <header>
-            <span class="project-icon"><mat-icon>space_dashboard</mat-icon></span>
+            <span class="project-icon"
+              ><mat-icon>space_dashboard</mat-icon></span
+            >
             <div class="project-code">
-              <small>PRJ-{{ project.id | number:'3.0' }}</small>
+              <small>PRJ-{{ project.id | number: '3.0' }}</small>
               <h2>{{ project.name }}</h2>
             </div>
-            <span class="status-badge" [attr.data-status]="project.status">{{ statusLabel(project.status) }}</span>
+            <span
+              class="status-badge"
+              [attr.data-status]="project.status"
+              >{{ statusLabel(project.status) }}</span
+            >
           </header>
 
           <p class="project-description">{{ project.description }}</p>
 
-          @if (project.status !== 'rejected' && project.status !== 'cancelled') {
-            <div class="progress-track" role="progressbar" [attr.aria-valuenow]="progress(project)" aria-valuemin="0" aria-valuemax="100">
+          @if (
+            project.status !== 'rejected' && project.status !== 'cancelled'
+          ) {
+            <div
+              class="progress-track"
+              role="progressbar"
+              [attr.aria-valuenow]="progress(project)"
+              aria-valuemin="0"
+              aria-valuemax="100">
               <span [style.width.%]="progress(project)"></span>
             </div>
             <div class="progress-labels">
-              <span [class.current]="project.status === 'new'">{{ t.gettext('New') }}</span>
-              <span [class.current]="project.status === 'under-review'">{{ t.gettext('Review') }}</span>
-              <span [class.current]="project.status === 'accepted'">{{ t.gettext('Accepted') }}</span>
-              <span [class.current]="project.status === 'in-progress'">{{ t.gettext('In progress') }}</span>
-              <span [class.current]="project.status === 'completed'">{{ t.gettext('Completed') }}</span>
+              <span [class.current]="project.status === 'new'">{{
+                t.gettext('New')
+              }}</span>
+              <span [class.current]="project.status === 'under-review'">{{
+                t.gettext('Review')
+              }}</span>
+              <span [class.current]="project.status === 'accepted'">{{
+                t.gettext('Accepted')
+              }}</span>
+              <span [class.current]="project.status === 'in-progress'">{{
+                t.gettext('In progress')
+              }}</span>
+              <span [class.current]="project.status === 'completed'">{{
+                t.gettext('Completed')
+              }}</span>
             </div>
           }
 
           <footer>
             <div class="project-stats">
-              <span><mat-icon>calendar_today</mat-icon>{{ project.createdAt | date:'d MMM y' }}</span>
-              <span><mat-icon>chat_bubble_outline</mat-icon>{{ project.commentCount || 0 }}</span>
-              <span><mat-icon>attach_file</mat-icon>{{ project.attachmentCount || 0 }}</span>
+              <span
+                ><mat-icon>calendar_today</mat-icon
+                >{{ project.createdAt | date: 'd MMM y' }}</span
+              >
+              <span
+                ><mat-icon>chat_bubble_outline</mat-icon
+                >{{ project.commentCount || 0 }}</span
+              >
+              <span
+                ><mat-icon>attach_file</mat-icon
+                >{{ project.attachmentCount || 0 }}</span
+              >
             </div>
-            <a [routerLink]="['/projects', project.id]" mat-button>
+            <a
+              [routerLink]="['/projects', project.id]"
+              mat-button>
               {{ t.gettext('View project') }}
               <mat-icon>arrow_forward</mat-icon>
             </a>

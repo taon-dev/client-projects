@@ -8,47 +8,48 @@ msgstr ""
 msgid "Activity"
 msgstr "Activity"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:5
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:6
 msgid "Recent updates across your projects and conversations"
 msgstr "Recent updates across your projects and conversations"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:9
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:14
 msgid "Mark all as read"
 msgstr "Mark all as read"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:13
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:20
 msgid "Activity filters"
 msgstr "Activity filters"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:14
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:25
 msgid "All activity"
 msgstr "All activity"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:15
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:33
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:31
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:88
 msgid "Unread"
 msgstr "Unread"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:16
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:37
 msgid "Projects"
 msgstr "Projects"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:17
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:43
 msgid "Messages"
 msgstr "Messages"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:29
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:77
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:79
 msgid "Project #[[ projectId ]]"
 msgstr "Project #[[ projectId ]]"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:41
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:96
 msgid "No activity yet."
 msgstr "No activity yet."
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:47
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:106
 msgid "Previous page"
 msgstr "Previous page"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:51
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.html:114
 msgid "Next page"
 msgstr "Next page"

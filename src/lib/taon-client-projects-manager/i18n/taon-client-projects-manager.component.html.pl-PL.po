@@ -12,47 +12,52 @@ msgstr "Moje projekty"
 msgid "Follow your projects from idea to completion"
 msgstr "Śledź projekty od pomysłu do ukończenia"
 
-#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:9
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:12
 msgid "Add project request"
 msgstr "Dodaj zgłoszenie projektu"
 
-#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:13
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:18
 msgid "Project filters"
 msgstr "Filtry projektów"
 
-#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:15
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:23
 msgid "All projects"
 msgstr "Wszystkie projekty"
 
-#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:18
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:29
 msgid "Active"
 msgstr "Aktywne"
 
-#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:21
-#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:53
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:35
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:90
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:91
 msgid "Completed"
 msgstr "Zakończone"
 
-#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:49
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:78
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:79
 msgid "New"
 msgstr "Nowe"
 
-#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:50
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:81
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:82
 msgid "Review"
 msgstr "W trakcie przeglądu"
 
-#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:51
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:84
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:85
 msgid "Accepted"
 msgstr "Zaakceptowane"
 
-#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:52
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:87
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:88
 msgid "In progress"
 msgstr "W realizacji"
 
-#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:64
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:114
 msgid "View project"
 msgstr "Wyświetl projekt"
 
-#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:72
+#: src/lib/taon-client-projects-manager/taon-client-projects-manager.component.html:122
 msgid "No projects match this filter."
 msgstr "Brak projektów spełniających ten filtr."

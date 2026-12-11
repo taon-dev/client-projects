@@ -32,58 +32,60 @@ msgstr "Comments"
 msgid "No comments yet."
 msgstr "No comments yet."
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:103
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:104
 msgid "Add a comment"
 msgstr "Add a comment"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:109
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:111
 msgid "Change status"
 msgstr "Change status"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:124
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:126
 msgid "Comment"
 msgstr "Comment"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:129
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:131
 msgid "Write your comment..."
 msgstr "Write your comment..."
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:139
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:141
 msgid "Add comment"
 msgstr "Add comment"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:154
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:156
 msgid "Attachments"
 msgstr "Attachments"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:179
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:181
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:182
 msgid "[[ size ]] bytes"
 msgstr "[[ size ]] bytes"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:192
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:196
 msgid "Download"
 msgstr "Download"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:202
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:206
 msgid "Remove"
 msgstr "Remove"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:210
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:214
 msgid "No attachments."
 msgstr "No attachments."
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:217
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:221
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:222
 msgid "Upload attachments"
 msgstr "Upload attachments"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:220
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:226
 msgid "Select one or multiple files"
 msgstr "Select one or multiple files"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:239
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:245
 msgid "Status history"
 msgstr "Status history"
 
-#: src/lib/taon-client-project-details/taon-client-project-details.component.html:272
+#: src/lib/taon-client-project-details/taon-client-project-details.component.html:278
 msgid "No status changes."
 msgstr "No status changes."

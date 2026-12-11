@@ -5,11 +5,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
-import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Routes } from '@angular/router';
 import { RouterLink } from '@angular/router';
@@ -92,15 +92,17 @@ export class TaonProjectsManagerBackofficeComponent implements OnInit {
   }
 
   statusLabel(status: string): string {
-    return {
-      new: this.t.gettext('New'),
-      'under-review': this.t.gettext('Under review'),
-      accepted: this.t.gettext('Accepted'),
-      'in-progress': this.t.gettext('In progress'),
-      completed: this.t.gettext('Completed'),
-      rejected: this.t.gettext('Rejected'),
-      cancelled: this.t.gettext('Cancelled'),
-    }[status] || status;
+    return (
+      {
+        new: this.t.gettext('New'),
+        'under-review': this.t.gettext('Under review'),
+        accepted: this.t.gettext('Accepted'),
+        'in-progress': this.t.gettext('In progress'),
+        completed: this.t.gettext('Completed'),
+        rejected: this.t.gettext('Rejected'),
+        cancelled: this.t.gettext('Cancelled'),
+      }[status] || status
+    );
   }
 
   async archive(project: TaonClientProjectsEntity) {

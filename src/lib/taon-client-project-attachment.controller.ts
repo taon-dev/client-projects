@@ -37,6 +37,7 @@ interface AttachmentQuery {
   allowedMethods: [
     'uploadFormDataToServer',
     'download',
+    'getPrivateUrl',
     'delete',
     'exists',
     'removeAttachment',
@@ -110,12 +111,37 @@ export class TaonClientProjectAttachmentController extends TaonBaseStorageContro
     //#endregion
   }
 
+  protected async verifyStorageDownloadToken(options: {
+    key: string;
+    token: string;
+  }): Promise<boolean> {
+    //#region @websqlFunc
+    try {
+      const payload = await UtilsJwt.verify(
+        options.token,
+        this.sessionProvider.cookies.ACCESS_TOKEN_SECRET,
+      );
+      return (
+        payload.storageController === ClassHelpers.getName(this) &&
+        payload.key === options.key &&
+        typeof payload.expiresAt === 'number' &&
+        payload.expiresAt > Date.now()
+      );
+    } catch {
+      return false;
+    }
+    //#endregion
+  }
+
   protected async beforeEachRequest({
     req,
     t,
     methodConfig,
   }: Models.TaonCtrlBeforeEachRequestParams<TaonClientProjectAttachmentController>): Promise<void> {
     //#region @websqlFunc
+    if (methodConfig.methodName === 'download') return;
+    await this.session.throwIfNotAuthenticated({ req });
+
     const projectId = Number(req.query?.projectId);
     if (projectId > 0) {
       await this.requireProject(projectId, req, t);
@@ -268,7 +294,13 @@ export class TaonClientProjectAttachmentController extends TaonBaseStorageContro
     url.searchParams.set('key', options.key);
     if (options.download) url.searchParams.set('download', 'true');
     if (options.token) url.searchParams.set('token', options.token);
-    return `${this.ctx.frontendHostUri.origin}${url.pathname}${url.search}`;
+    // return `${this.ctx.frontendHostUri.origin}${url.pathname}${url.search}`;
+    const isLocalhost =
+      this.ctx.frontendHostUri.origin.includes('://localhost:');
+    return (
+      `${isLocalhost ? this.ctx?.uri?.origin : this.ctx.frontendHostUri.origin}` +
+      `${url.pathname}${url.search}`
+    );
     //#endregion
   }
 

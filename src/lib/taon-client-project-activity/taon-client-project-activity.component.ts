@@ -1,4 +1,5 @@
 //#region imports
+import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,7 +7,6 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
-import { DatePipe } from '@angular/common';
 import { Translation } from '@taon-dev/i18n/src';
 import { Taon } from 'taon/src';
 
@@ -18,7 +18,14 @@ const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
 @Component({
   selector: 'taon-client-project-activity',
   standalone: true,
-  imports: [DatePipe, MatButtonModule, MatCardModule, MatIconModule, MatTooltipModule, RouterLink],
+  imports: [
+    DatePipe,
+    MatButtonModule,
+    MatCardModule,
+    MatIconModule,
+    MatTooltipModule,
+    RouterLink,
+  ],
   templateUrl: './taon-client-project-activity.component.html',
   styleUrl: './taon-client-project-activity.component.scss',
   providers: [TaonClientProjectsApiService],
@@ -49,9 +56,15 @@ export class TaonClientProjectActivityComponent implements OnInit {
     if (activity.activityType === 'assignment')
       return this.t.gettext('[[ actorName ]] changed an assignment', params);
     if (activity.activityType === 'status-change')
-      return this.t.gettext('[[ actorName ]] changed the project status', params);
+      return this.t.gettext(
+        '[[ actorName ]] changed the project status',
+        params,
+      );
     if (activity.activityType === 'created')
-      return this.t.gettext('[[ actorName ]] submitted a new project request', params);
+      return this.t.gettext(
+        '[[ actorName ]] submitted a new project request',
+        params,
+      );
     if (activity.activityType === 'archived')
       return this.t.gettext('[[ actorName ]] archived the project', params);
     if (activity.activityType === 'restored')

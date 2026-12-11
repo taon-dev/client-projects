@@ -12,14 +12,15 @@ msgstr "Przypisz administratorów"
 msgid "Search administrators"
 msgstr "Szukaj administratorów"
 
-#: src/lib/taon-project-assignment-dialog/taon-project-assignment-dialog.component.html:20
+#: src/lib/taon-project-assignment-dialog/taon-project-assignment-dialog.component.html:26
+#: src/lib/taon-project-assignment-dialog/taon-project-assignment-dialog.component.html:27
 msgid "Removing all assignments returns this project to the shared administrator pool."
 msgstr "Usunięcie wszystkich przypisań zwraca ten projekt do wspólnej puli administratorów."
 
-#: src/lib/taon-project-assignment-dialog/taon-project-assignment-dialog.component.html:24
+#: src/lib/taon-project-assignment-dialog/taon-project-assignment-dialog.component.html:38
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: src/lib/taon-project-assignment-dialog/taon-project-assignment-dialog.component.html:27
+#: src/lib/taon-project-assignment-dialog/taon-project-assignment-dialog.component.html:44
 msgid "Save"
 msgstr "Zapisz"

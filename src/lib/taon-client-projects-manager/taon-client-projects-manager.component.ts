@@ -17,8 +17,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { catchError, exhaustMap, finalize, of, timer } from 'rxjs';
 import { Translation } from '@taon-dev/i18n/src';
+import { catchError, exhaustMap, finalize, of, timer } from 'rxjs';
 import { Taon } from 'taon/src';
 
 import { TaonClientProjectsApiService } from '../taon-client-projects-api.service';
@@ -87,7 +87,8 @@ export class TaonClientProjectsManagerComponent implements OnInit {
 
   countFilter(filter: 'all' | 'active' | 'completed'): number {
     if (filter === 'completed')
-      return this.projects().filter(project => project.status === 'completed').length;
+      return this.projects().filter(project => project.status === 'completed')
+        .length;
     if (filter === 'active')
       return this.projects().filter(project =>
         ['new', 'under-review', 'accepted', 'in-progress'].includes(
@@ -98,20 +99,29 @@ export class TaonClientProjectsManagerComponent implements OnInit {
   }
 
   progress(project: TaonClientProjectsEntity): number {
-    const statuses = ['new', 'under-review', 'accepted', 'in-progress', 'completed'];
-    if (project.status === 'rejected' || project.status === 'cancelled') return 0;
+    const statuses = [
+      'new',
+      'under-review',
+      'accepted',
+      'in-progress',
+      'completed',
+    ];
+    if (project.status === 'rejected' || project.status === 'cancelled')
+      return 0;
     return ((statuses.indexOf(project.status) + 1) / statuses.length) * 100;
   }
 
   statusLabel(status: string): string {
-    return {
-      new: this.t.gettext('New'),
-      'under-review': this.t.gettext('Under review'),
-      accepted: this.t.gettext('Accepted'),
-      'in-progress': this.t.gettext('In progress'),
-      completed: this.t.gettext('Completed'),
-      rejected: this.t.gettext('Rejected'),
-      cancelled: this.t.gettext('Cancelled'),
-    }[status] || status;
+    return (
+      {
+        new: this.t.gettext('New'),
+        'under-review': this.t.gettext('Under review'),
+        accepted: this.t.gettext('Accepted'),
+        'in-progress': this.t.gettext('In progress'),
+        completed: this.t.gettext('Completed'),
+        rejected: this.t.gettext('Rejected'),
+        cancelled: this.t.gettext('Cancelled'),
+      }[status] || status
+    );
   }
 }

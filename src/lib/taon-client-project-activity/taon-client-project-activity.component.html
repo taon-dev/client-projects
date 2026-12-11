@@ -2,35 +2,90 @@
   <header class="activity-heading">
     <div>
       <h1>{{ t.gettext('Activity') }}</h1>
-      <p>{{ t.gettext('Recent updates across your projects and conversations') }}</p>
+      <p>
+        {{ t.gettext('Recent updates across your projects and conversations') }}
+      </p>
     </div>
-    <button mat-stroked-button type="button" (click)="markAllRead()">
+    <button
+      mat-stroked-button
+      type="button"
+      (click)="markAllRead()">
       <mat-icon>done_all</mat-icon>
       {{ t.gettext('Mark all as read') }}
     </button>
   </header>
 
-  <nav class="activity-filters" [attr.aria-label]="t.gettext('Activity filters')">
-    <button type="button" [class.selected]="filter === 'all'" (click)="filter = 'all'">{{ t.gettext('All activity') }}</button>
-    <button type="button" [class.selected]="filter === 'unread'" (click)="filter = 'unread'">{{ t.gettext('Unread') }} · {{ unread() }}</button>
-    <button type="button" [class.selected]="filter === 'projects'" (click)="filter = 'projects'">{{ t.gettext('Projects') }}</button>
-    <button type="button" [class.selected]="filter === 'messages'" (click)="filter = 'messages'">{{ t.gettext('Messages') }}</button>
+  <nav
+    class="activity-filters"
+    [attr.aria-label]="t.gettext('Activity filters')">
+    <button
+      type="button"
+      [class.selected]="filter === 'all'"
+      (click)="filter = 'all'">
+      {{ t.gettext('All activity') }}
+    </button>
+    <button
+      type="button"
+      [class.selected]="filter === 'unread'"
+      (click)="filter = 'unread'">
+      {{ t.gettext('Unread') }} · {{ unread() }}
+    </button>
+    <button
+      type="button"
+      [class.selected]="filter === 'projects'"
+      (click)="filter = 'projects'">
+      {{ t.gettext('Projects') }}
+    </button>
+    <button
+      type="button"
+      [class.selected]="filter === 'messages'"
+      (click)="filter = 'messages'">
+      {{ t.gettext('Messages') }}
+    </button>
   </nav>
 
   <div class="timeline">
     @for (activity of activities(); track activity.id) {
-      @if (filter === 'all' || (filter === 'unread' && !activity.isRead) || (filter === 'projects' && activity.activityType !== 'message') || (filter === 'messages' && activity.activityType === 'message')) {
-        <a class="activity-item" [routerLink]="activity.activityType === 'message' ? ['/messages'] : ['/projects', activity.projectId]">
+      @if (
+        filter === 'all' ||
+        (filter === 'unread' && !activity.isRead) ||
+        (filter === 'projects' && activity.activityType !== 'message') ||
+        (filter === 'messages' && activity.activityType === 'message')
+      ) {
+        <a
+          class="activity-item"
+          [routerLink]="
+            activity.activityType === 'message'
+              ? ['/messages']
+              : ['/projects', activity.projectId]
+          ">
           <span class="activity-icon">
-            <mat-icon>{{ activity.activityType === 'comment' ? 'chat_bubble' : activity.activityType === 'assignment' ? 'person_add' : activity.activityType === 'status-change' ? 'sync' : activity.activityType === 'message' ? 'mail' : 'notifications' }}</mat-icon>
+            <mat-icon>{{
+              activity.activityType === 'comment'
+                ? 'chat_bubble'
+                : activity.activityType === 'assignment'
+                  ? 'person_add'
+                  : activity.activityType === 'status-change'
+                    ? 'sync'
+                    : activity.activityType === 'message'
+                      ? 'mail'
+                      : 'notifications'
+            }}</mat-icon>
           </span>
           <div class="activity-copy">
             <strong>{{ activityMessage(activity) }}</strong>
-            <span>{{ activity.projectName || t.gettext('Project #[[ projectId ]]', { projectId: activity.projectId }) }}</span>
-            <small>{{ activity.createdAt | date:'short' }}</small>
+            <span>{{
+              activity.projectName ||
+                t.gettext('Project #[[ projectId ]]', {
+                  projectId: activity.projectId,
+                })
+            }}</span>
+            <small>{{ activity.createdAt | date: 'short' }}</small>
           </div>
           @if (!activity.isRead) {
-            <span class="unread-dot" [attr.aria-label]="t.gettext('Unread')"></span>
+            <span
+              class="unread-dot"
+              [attr.aria-label]="t.gettext('Unread')"></span>
           }
           <mat-icon class="row-arrow">chevron_right</mat-icon>
         </a>
@@ -44,11 +99,20 @@
   </div>
 
   <div class="pagination">
-    <button mat-icon-button type="button" [disabled]="page === 1" [matTooltip]="t.gettext('Previous page')" (click)="previousPage()">
+    <button
+      mat-icon-button
+      type="button"
+      [disabled]="page === 1"
+      [matTooltip]="t.gettext('Previous page')"
+      (click)="previousPage()">
       <mat-icon>chevron_left</mat-icon>
     </button>
     <strong>{{ page }}</strong>
-    <button mat-icon-button type="button" [matTooltip]="t.gettext('Next page')" (click)="nextPage()">
+    <button
+      mat-icon-button
+      type="button"
+      [matTooltip]="t.gettext('Next page')"
+      (click)="nextPage()">
       <mat-icon>chevron_right</mat-icon>
     </button>
   </div>

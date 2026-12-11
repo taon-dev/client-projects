@@ -1,9 +1,9 @@
 //#region imports
+import { Translation } from '@taon-dev/i18n/src';
+import { Taon } from 'taon/src';
 import { Utils } from 'tnp-core/src';
 import { CommandType, executeCommand } from 'tnp-helpers/src';
 import type { ExtensionContext } from 'vscode';
-import { Translation } from '@taon-dev/i18n/src';
-import { Taon } from 'taon/src';
 //#endregion
 
 const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
@@ -16,7 +16,9 @@ export const commands: CommandType[] = (
       title: t.gettext('hello world ClientProjects'),
       command: `extension.${Utils.camelize(group)}.${Utils.camelize('hello world ClientProjects')}`,
       exec: ({ vscode }) => {
-        vscode.window.showInformationMessage(t.gettext('Hello World! ClientProjects'));
+        vscode.window.showInformationMessage(
+          t.gettext('Hello World! ClientProjects'),
+        );
       },
     },
     {

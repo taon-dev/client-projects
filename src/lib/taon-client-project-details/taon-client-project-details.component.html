@@ -100,7 +100,9 @@
             </div>
 
             <div class="comment-editor">
-              <h3 class="mb-4 font-semibold">{{ t.gettext('Add a comment') }}</h3>
+              <h3 class="mb-4 font-semibold">
+                {{ t.gettext('Add a comment') }}
+              </h3>
 
               @if (configuration?.showStatusChange) {
                 <mat-form-field
@@ -176,21 +178,23 @@
                       </div>
 
                       <div class="text-xs opacity-60">
-                        {{ t.gettext('[[ size ]] bytes', { size: attachment.sizeBytes || 0 }) }}
+                        {{
+                          t.gettext('[[ size ]] bytes', {
+                            size: attachment.sizeBytes || 0,
+                          })
+                        }}
                       </div>
                     </div>
                   </div>
 
                   <div class="flex flex-wrap justify-end gap-1">
-                    <a
+                    <button
                       mat-button
-                      [href]="
-                        '/TaonClientProjectAttachmentController/download?key=' +
-                        attachment.storageKey
-                      ">
+                      type="button"
+                      (click)="downloadAttachment(attachment)">
                       <mat-icon>download</mat-icon>
                       {{ t.gettext('Download') }}
-                    </a>
+                    </button>
 
                     @if (!p.acceptedAt) {
                       <button
@@ -214,7 +218,9 @@
               <label class="upload-area">
                 <mat-icon>cloud_upload</mat-icon>
 
-                <span class="font-semibold">{{ t.gettext('Upload attachments') }}</span>
+                <span class="font-semibold">{{
+                  t.gettext('Upload attachments')
+                }}</span>
 
                 <span class="text-xs opacity-60">
                   {{ t.gettext('Select one or multiple files') }}

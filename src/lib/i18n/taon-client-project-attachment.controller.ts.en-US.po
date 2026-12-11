@@ -4,28 +4,28 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/lib/taon-client-project-attachment.controller.ts:83
+#: src/lib/taon-client-project-attachment.controller.ts:84
 msgid "Project not found."
 msgstr "Project not found."
 
-#: src/lib/taon-client-project-attachment.controller.ts:88
-#: src/lib/taon-client-project-attachment.controller.ts:105
+#: src/lib/taon-client-project-attachment.controller.ts:89
+#: src/lib/taon-client-project-attachment.controller.ts:106
 msgid "Project access denied."
 msgstr "Project access denied."
 
-#: src/lib/taon-client-project-attachment.controller.ts:132
-#: src/lib/taon-client-project-attachment.controller.ts:225
+#: src/lib/taon-client-project-attachment.controller.ts:133
+#: src/lib/taon-client-project-attachment.controller.ts:226
 msgid "Attachment not found."
 msgstr "Attachment not found."
 
-#: src/lib/taon-client-project-attachment.controller.ts:150
+#: src/lib/taon-client-project-attachment.controller.ts:151
 msgid "Upload request context is required."
 msgstr "Upload request context is required."
 
-#: src/lib/taon-client-project-attachment.controller.ts:155
+#: src/lib/taon-client-project-attachment.controller.ts:156
 msgid "Upload exactly one file."
 msgstr "Upload exactly one file."
 
-#: src/lib/taon-client-project-attachment.controller.ts:162
+#: src/lib/taon-client-project-attachment.controller.ts:163
 msgid "Original project attachments are read-only after acceptance."
 msgstr "Original project attachments are read-only after acceptance."

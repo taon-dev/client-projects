@@ -4,34 +4,34 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:46
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:53
 msgid "User"
 msgstr "User"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:48
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:55
 msgid "[[ actorName ]] added a comment"
 msgstr "[[ actorName ]] added a comment"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:50
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:57
 msgid "[[ actorName ]] changed an assignment"
 msgstr "[[ actorName ]] changed an assignment"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:52
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:59
 msgid "[[ actorName ]] changed the project status"
 msgstr "[[ actorName ]] changed the project status"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:54
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:64
 msgid "[[ actorName ]] submitted a new project request"
 msgstr "[[ actorName ]] submitted a new project request"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:56
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:69
 msgid "[[ actorName ]] archived the project"
 msgstr "[[ actorName ]] archived the project"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:58
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:71
 msgid "[[ actorName ]] restored the project"
 msgstr "[[ actorName ]] restored the project"
 
-#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:59
+#: src/lib/taon-client-project-activity/taon-client-project-activity.component.ts:72
 msgid "[[ actorName ]] sent a new message"
 msgstr "[[ actorName ]] sent a new message"

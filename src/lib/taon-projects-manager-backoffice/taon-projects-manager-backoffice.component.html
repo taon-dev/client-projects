@@ -4,7 +4,11 @@
       <h1>{{ t.gettext('Projects Admin') }}</h1>
       <p>{{ t.gettext('Manage client requests and assigned projects') }}</p>
     </div>
-    <button mat-stroked-button type="button" (click)="refresh()" [disabled]="loading()">
+    <button
+      mat-stroked-button
+      type="button"
+      (click)="refresh()"
+      [disabled]="loading()">
       <mat-icon>refresh</mat-icon>
       {{ t.gettext('Refresh') }}
     </button>
@@ -14,7 +18,9 @@
     <div class="stat-card">
       <mat-icon class="stat-icon blue">view_in_ar</mat-icon>
       <strong>{{ projects().length }}</strong>
-      <span>{{ archived ? t.gettext('Archived projects') : t.gettext('Active projects') }}</span>
+      <span>{{
+        archived ? t.gettext('Archived projects') : t.gettext('Active projects')
+      }}</span>
     </div>
     <div class="stat-card">
       <mat-icon class="stat-icon pink">inbox</mat-icon>
@@ -35,26 +41,41 @@
 
   <section class="project-table-card">
     <div class="toolbar">
-      <mat-form-field appearance="outline" class="search-field">
+      <mat-form-field
+        appearance="outline"
+        class="search-field">
         <mat-icon matPrefix>search</mat-icon>
-        <input matInput [(ngModel)]="search" [placeholder]="t.gettext('Search projects...')" />
+        <input
+          matInput
+          [(ngModel)]="search"
+          [placeholder]="t.gettext('Search projects...')" />
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>{{ t.gettext('Status') }}</mat-label>
         <mat-select [(ngModel)]="statusFilter">
           <mat-option value="all">{{ t.gettext('All statuses') }}</mat-option>
           <mat-option value="new">{{ t.gettext('New') }}</mat-option>
-          <mat-option value="under-review">{{ t.gettext('Under review') }}</mat-option>
+          <mat-option value="under-review">{{
+            t.gettext('Under review')
+          }}</mat-option>
           <mat-option value="accepted">{{ t.gettext('Accepted') }}</mat-option>
-          <mat-option value="in-progress">{{ t.gettext('In progress') }}</mat-option>
-          <mat-option value="completed">{{ t.gettext('Completed') }}</mat-option>
+          <mat-option value="in-progress">{{
+            t.gettext('In progress')
+          }}</mat-option>
+          <mat-option value="completed">{{
+            t.gettext('Completed')
+          }}</mat-option>
           <mat-option value="rejected">{{ t.gettext('Rejected') }}</mat-option>
-          <mat-option value="cancelled">{{ t.gettext('Cancelled') }}</mat-option>
+          <mat-option value="cancelled">{{
+            t.gettext('Cancelled')
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>{{ t.gettext('View') }}</mat-label>
-        <mat-select [(ngModel)]="archived" (selectionChange)="refresh()">
+        <mat-select
+          [(ngModel)]="archived"
+          (selectionChange)="refresh()">
           <mat-option [value]="false">{{ t.gettext('Active') }}</mat-option>
           <mat-option [value]="true">{{ t.gettext('Archived') }}</mat-option>
         </mat-select>
@@ -63,7 +84,9 @@
 
     @if (loading()) {
       <div class="loading-state">
-        <mat-progress-spinner diameter="36" mode="indeterminate"></mat-progress-spinner>
+        <mat-progress-spinner
+          diameter="36"
+          mode="indeterminate"></mat-progress-spinner>
       </div>
     } @else {
       <div class="project-list">
@@ -76,40 +99,78 @@
         @for (project of filtered(); track project.id) {
           <div class="project-row">
             <div class="project-name">
-              <mat-icon>{{ project.restricted ? 'lock' : 'dashboard' }}</mat-icon>
+              <mat-icon>{{
+                project.restricted ? 'lock' : 'dashboard'
+              }}</mat-icon>
               <div>
                 <strong>{{ project.name }}</strong>
                 @if (!project.restricted) {
-                  <span>{{ t.gettext('Client #[[ clientId ]]', { clientId: project.clientId }) }}</span>
+                  <span>{{
+                    t.gettext('Client #[[ clientId ]]', {
+                      clientId: project.clientId,
+                    })
+                  }}</span>
                 } @else {
-                  <span class="restricted">{{ t.gettext('Restricted project · [[ count ]] administrators assigned', { count: project.assignmentCount || 0 }) }}</span>
+                  <span class="restricted">{{
+                    t.gettext(
+                      'Restricted project · [[ count ]] administrators assigned',
+                      { count: project.assignmentCount || 0 }
+                    )
+                  }}</span>
                 }
               </div>
             </div>
             <div>
               @if (!project.restricted) {
-                <span class="status-badge" [attr.data-status]="project.status">{{ statusLabel(project.status) }}</span>
+                <span
+                  class="status-badge"
+                  [attr.data-status]="project.status"
+                  >{{ statusLabel(project.status) }}</span
+                >
               } @else {
                 <span>—</span>
               }
             </div>
-            <span>{{ project.restricted ? t.gettext('Assignment required') : t.gettext('Unassigned') }}</span>
+            <span>{{
+              project.restricted
+                ? t.gettext('Assignment required')
+                : t.gettext('Unassigned')
+            }}</span>
             <div class="row-actions">
               @if (!project.restricted) {
-                <a mat-icon-button [routerLink]="[project.id]" [matTooltip]="t.gettext('Preview project')" [attr.aria-label]="t.gettext('Preview project')">
+                <a
+                  mat-icon-button
+                  [routerLink]="[project.id]"
+                  [matTooltip]="t.gettext('Preview project')"
+                  [attr.aria-label]="t.gettext('Preview project')">
                   <mat-icon>visibility</mat-icon>
                 </a>
                 @if (project.canAssignAdministrators) {
-                  <button mat-icon-button type="button" [matTooltip]="t.gettext('Assign administrators')" [attr.aria-label]="t.gettext('Assign administrators')" (click)="openAssignments(project)">
+                  <button
+                    mat-icon-button
+                    type="button"
+                    [matTooltip]="t.gettext('Assign administrators')"
+                    [attr.aria-label]="t.gettext('Assign administrators')"
+                    (click)="openAssignments(project)">
                     <mat-icon>person_add</mat-icon>
                   </button>
                 }
                 @if (project.archivedAt) {
-                  <button mat-icon-button type="button" [matTooltip]="t.gettext('Restore project')" [attr.aria-label]="t.gettext('Restore project')" (click)="restore(project)">
+                  <button
+                    mat-icon-button
+                    type="button"
+                    [matTooltip]="t.gettext('Restore project')"
+                    [attr.aria-label]="t.gettext('Restore project')"
+                    (click)="restore(project)">
                     <mat-icon>restore</mat-icon>
                   </button>
                 } @else {
-                  <button mat-icon-button type="button" [matTooltip]="t.gettext('Archive project')" [attr.aria-label]="t.gettext('Archive project')" (click)="archive(project)">
+                  <button
+                    mat-icon-button
+                    type="button"
+                    [matTooltip]="t.gettext('Archive project')"
+                    [attr.aria-label]="t.gettext('Archive project')"
+                    (click)="archive(project)">
                     <mat-icon>archive</mat-icon>
                   </button>
                 }

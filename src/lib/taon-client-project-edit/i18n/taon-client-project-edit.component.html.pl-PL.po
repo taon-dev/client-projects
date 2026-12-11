@@ -8,26 +8,26 @@ msgstr ""
 msgid "Edit project"
 msgstr "Edytuj projekt"
 
-#: src/lib/taon-client-project-edit/taon-client-project-edit.component.html:6
+#: src/lib/taon-client-project-edit/taon-client-project-edit.component.html:9
 msgid "Project name"
 msgstr "Nazwa projektu"
 
-#: src/lib/taon-client-project-edit/taon-client-project-edit.component.html:10
+#: src/lib/taon-client-project-edit/taon-client-project-edit.component.html:15
 msgid "Full name"
 msgstr "Imię i nazwisko"
 
-#: src/lib/taon-client-project-edit/taon-client-project-edit.component.html:14
+#: src/lib/taon-client-project-edit/taon-client-project-edit.component.html:21
 msgid "Budget"
 msgstr "Budżet"
 
-#: src/lib/taon-client-project-edit/taon-client-project-edit.component.html:18
+#: src/lib/taon-client-project-edit/taon-client-project-edit.component.html:28
 msgid "Currency"
 msgstr "Waluta"
 
-#: src/lib/taon-client-project-edit/taon-client-project-edit.component.html:26
+#: src/lib/taon-client-project-edit/taon-client-project-edit.component.html:36
 msgid "Project description"
 msgstr "Opis projektu"
 
-#: src/lib/taon-client-project-edit/taon-client-project-edit.component.html:30
+#: src/lib/taon-client-project-edit/taon-client-project-edit.component.html:45
 msgid "Save"
 msgstr "Zapisz"

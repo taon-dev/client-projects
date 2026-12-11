@@ -8,14 +8,14 @@ msgstr ""
 msgid "hello world ClientProjects"
 msgstr "hello world ClientProjects"
 
-#: src/app.vscode.ts:19
+#: src/app.vscode.ts:20
 msgid "Hello World! ClientProjects"
 msgstr "Hello World! ClientProjects"
 
-#: src/app.vscode.ts:23
+#: src/app.vscode.ts:25
 msgid "hey ClientProjects! show platform"
 msgstr "hey ClientProjects! show platform"
 
-#: src/app.vscode.ts:27
+#: src/app.vscode.ts:29
 msgid "ClientProjects platform is \"[[ platform ]]\""
 msgstr "ClientProjects platform is \"[[ platform ]]\""

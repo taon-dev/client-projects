@@ -93,13 +93,31 @@
   text-transform: capitalize;
 }
 
-.status-badge[data-status='new'] { color: #1557d0; background: #e7efff; }
-.status-badge[data-status='under-review'] { color: #9a6500; background: #fff2d6; }
-.status-badge[data-status='accepted'] { color: #5d3db4; background: #eee9ff; }
-.status-badge[data-status='in-progress'] { color: #814aa7; background: #f3e9fb; }
-.status-badge[data-status='completed'] { color: #13704d; background: #daf4e7; }
+.status-badge[data-status='new'] {
+  color: #1557d0;
+  background: #e7efff;
+}
+.status-badge[data-status='under-review'] {
+  color: #9a6500;
+  background: #fff2d6;
+}
+.status-badge[data-status='accepted'] {
+  color: #5d3db4;
+  background: #eee9ff;
+}
+.status-badge[data-status='in-progress'] {
+  color: #814aa7;
+  background: #f3e9fb;
+}
+.status-badge[data-status='completed'] {
+  color: #13704d;
+  background: #daf4e7;
+}
 .status-badge[data-status='rejected'],
-.status-badge[data-status='cancelled'] { color: #a12a3a; background: #fde8ea; }
+.status-badge[data-status='cancelled'] {
+  color: #a12a3a;
+  background: #fde8ea;
+}
 
 .project-description {
   margin: 12px 0;
@@ -132,7 +150,7 @@
   opacity: 0.58;
 }
 
-.progress-labels span:nth-child(n+2) {
+.progress-labels span:nth-child(n + 2) {
   text-align: center;
 }
 
@@ -204,7 +222,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .progress-labels span:nth-child(n+4) {
+  .progress-labels span:nth-child(n + 4) {
     display: none;
   }
 }

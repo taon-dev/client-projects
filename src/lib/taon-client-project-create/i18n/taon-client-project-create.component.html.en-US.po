@@ -5,29 +5,30 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: src/lib/taon-client-project-create/taon-client-project-create.component.html:2
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:3
 msgid "Add project request"
 msgstr "Add project request"
 
-#: src/lib/taon-client-project-create/taon-client-project-create.component.html:6
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:11
 msgid "Project name"
 msgstr "Project name"
 
-#: src/lib/taon-client-project-create/taon-client-project-create.component.html:10
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:17
 msgid "Full name"
 msgstr "Full name"
 
-#: src/lib/taon-client-project-create/taon-client-project-create.component.html:14
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:23
 msgid "Budget"
 msgstr "Budget"
 
-#: src/lib/taon-client-project-create/taon-client-project-create.component.html:18
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:30
 msgid "Currency"
 msgstr "Currency"
 
-#: src/lib/taon-client-project-create/taon-client-project-create.component.html:26
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:38
 msgid "Project description"
 msgstr "Project description"
 
-#: src/lib/taon-client-project-create/taon-client-project-create.component.html:34
+#: src/lib/taon-client-project-create/taon-client-project-create.component.html:54
 msgid "Add project"
 msgstr "Add project"

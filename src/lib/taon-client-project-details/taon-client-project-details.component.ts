@@ -1,5 +1,12 @@
 //#region imports
-import { Component, DestroyRef, Input, OnInit, inject, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  Input,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   FormsModule,
@@ -16,10 +23,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { forkJoin, switchMap } from 'rxjs';
 import { Translation } from '@taon-dev/i18n/src';
+import { forkJoin, switchMap } from 'rxjs';
 import { Taon } from 'taon/src';
 
+import type { TaonClientProjectAttachmentEntity } from '../taon-client-project-attachment.entity';
 import { TaonClientProjectStatus } from '../taon-client-project-status';
 import { TaonClientProjectsApiService } from '../taon-client-projects-api.service';
 import type { TaonClientProjectsEntity } from '../taon-client-projects.entity';
@@ -134,16 +142,50 @@ export class TaonClientProjectDetailsComponent implements OnInit {
     if (project) this.attachments.set(await this.api.attachments(project.id));
   }
 
+  async downloadAttachment(
+    attachment: Pick<
+      TaonClientProjectAttachmentEntity,
+      'storageKey' | 'fileName'
+    >,
+  ): Promise<void> {
+    try {
+      const url = await this.api.attachmentDownloadUrl(attachment.storageKey) + `&download=true`;
+
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error(`Download failed: ${response.status}`);
+      }
+
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = attachment.fileName;
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   statusLabel(status: string): string {
-    return {
-      new: this.t.gettext('New'),
-      'under-review': this.t.gettext('Under review'),
-      accepted: this.t.gettext('Accepted'),
-      'in-progress': this.t.gettext('In progress'),
-      completed: this.t.gettext('Completed'),
-      rejected: this.t.gettext('Rejected'),
-      cancelled: this.t.gettext('Cancelled'),
-    }[status] || status;
+    return (
+      {
+        new: this.t.gettext('New'),
+        'under-review': this.t.gettext('Under review'),
+        accepted: this.t.gettext('Accepted'),
+        'in-progress': this.t.gettext('In progress'),
+        completed: this.t.gettext('Completed'),
+        rejected: this.t.gettext('Rejected'),
+        cancelled: this.t.gettext('Cancelled'),
+      }[status] || status
+    );
   }
 
   async markUnread() {

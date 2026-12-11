@@ -4,50 +4,54 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/lib/taon-client-projects-api.service.ts:35
+#: src/lib/taon-client-projects-api.service.ts:36
 msgid "Unable to load projects."
 msgstr "Nie można wczytać projektów."
 
-#: src/lib/taon-client-projects-api.service.ts:48
+#: src/lib/taon-client-projects-api.service.ts:51
 msgid "Unable to load project."
 msgstr "Nie można wczytać projektu."
 
-#: src/lib/taon-client-projects-api.service.ts:61
+#: src/lib/taon-client-projects-api.service.ts:66
 msgid "Unable to create project."
 msgstr "Nie można utworzyć projektu."
 
-#: src/lib/taon-client-projects-api.service.ts:71
+#: src/lib/taon-client-projects-api.service.ts:78
 msgid "Unable to update project."
 msgstr "Nie można zaktualizować projektu."
 
-#: src/lib/taon-client-projects-api.service.ts:78
+#: src/lib/taon-client-projects-api.service.ts:87
 msgid "Unable to archive project."
 msgstr "Nie można zarchiwizować projektu."
 
-#: src/lib/taon-client-projects-api.service.ts:85
+#: src/lib/taon-client-projects-api.service.ts:96
 msgid "Unable to restore project."
 msgstr "Nie można przywrócić projektu."
 
-#: src/lib/taon-client-projects-api.service.ts:98
+#: src/lib/taon-client-projects-api.service.ts:111
 msgid "Unable to load comments."
 msgstr "Nie można wczytać komentarzy."
 
-#: src/lib/taon-client-projects-api.service.ts:110
+#: src/lib/taon-client-projects-api.service.ts:125
 msgid "Unable to add comment."
 msgstr "Nie można dodać komentarza."
 
-#: src/lib/taon-client-projects-api.service.ts:120
+#: src/lib/taon-client-projects-api.service.ts:137
 msgid "Unable to edit comment."
 msgstr "Nie można edytować komentarza."
 
-#: src/lib/taon-client-projects-api.service.ts:127
+#: src/lib/taon-client-projects-api.service.ts:146
 msgid "Unable to delete comment."
 msgstr "Nie można usunąć komentarza."
 
-#: src/lib/taon-client-projects-api.service.ts:154
+#: src/lib/taon-client-projects-api.service.ts:174
 msgid "Unable to upload attachment."
 msgstr "Nie można przesłać załącznika."
 
-#: src/lib/taon-client-projects-api.service.ts:185
+#: src/lib/taon-client-projects-api.service.ts:189
+msgid "Unable to open attachment."
+msgstr "Nie można otworzyć załącznika."
+
+#: src/lib/taon-client-projects-api.service.ts:217
 msgid "Unable to update project assignments."
 msgstr "Nie można zaktualizować przypisań do projektu."
